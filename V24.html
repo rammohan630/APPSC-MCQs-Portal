@@ -1,0 +1,4396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APPSC MCQs PORTAL</title>
+<style>
+  :root {
+    --bg-dark: #090d16;
+    --card-dark: #131b2e;
+    --card-border: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --accent: #38bdf8;
+    --accent-hover: #0284c7;
+    --correct-bg: rgba(16, 185, 129, 0.18);
+    --correct-border: #10b981;
+    --correct-text: #6ee7b7;
+    --wrong-bg: rgba(239, 68, 68, 0.18);
+    --wrong-border: #ef4444;
+    --wrong-text: #fca5a5;
+    --unvisited: #1e293b;
+    --bookmark-gold: #f59e0b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 12px 18px;
+    overflow: hidden;
+  }
+
+  /* ================= SUBJECT & SUB-SUBJECT SELECTION SCREENS (BLUE SHADE) ================= */
+  .selection-screen {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 16px;
+  }
+
+  .selection-container {
+    width: 100%;
+    max-width: 920px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .selection-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    flex-wrap: nowrap;
+    gap: 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .selection-top-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .selection-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: 0.02em;
+  }
+
+  .selection-subtitle {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-top: 2px;
+  }
+
+  .subject-wide-card {
+    background: radial-gradient(circle at 88% 50%, rgba(56, 189, 248, 0.16) 0%, rgba(19, 27, 46, 0.96) 55%, #131b2e 100%);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 24px 28px;
+    min-height: 132px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  .subject-wide-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(56, 189, 248, 0.14);
+  }
+
+  .card-left-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .card-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.45rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .card-heading {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .card-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .meta-pill {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 99px;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: var(--accent);
+  }
+
+  .card-right-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+    align-self: stretch;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .card-select-btn {
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #090d16;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+
+  .subject-wide-card:hover .card-select-btn {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: #fff;
+  }
+
+  .card-edit-btn {
+    font-size: 0.72rem;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid var(--card-border);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .card-edit-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(56, 189, 248, 0.12);
+  }
+
+  #quiz-workspace {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
+
+  /* ================= SINGLE-LINE HEADER BAR & QUIZ WORKSPACE STYLING ================= */
+  header {
+    background: var(--card-dark);
+    border: 1px solid var(--card-border);
+    padding: 8px 12px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 10px;
+  }
+
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+  }
+
+  .mode-badge {
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--card-border);
+    background: #0d1322;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: 0.15s ease;
+  }
+
+  .mode-badge.active {
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .action-btn {
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--card-border);
+    background: #0d1322;
+    color: var(--text-primary);
+    cursor: pointer;
+    font-size: 0.78rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: 0.15s ease;
+  }
+  .action-btn:hover { background: #1e293b; }
+  .action-btn.accent-btn { border-color: var(--accent); color: var(--accent); }
+  .action-btn.accent-btn:hover { background: rgba(56, 189, 248, 0.15); }
+  .action-btn.danger { border-color: #ef4444; color: #fca5a5; }
+  .action-btn.danger:hover { background: rgba(239, 68, 68, 0.2); }
+
+  select {
+    background: #0d1322;
+    color: var(--text-primary);
+    border: 1px solid var(--card-border);
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    outline: none;
+    cursor: pointer;
+    max-width: 230px;
+  }
+
+  .stats-bar {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent);
+    white-space: nowrap;
+    margin-left: 2px;
+  }
+
+  .main-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 14px;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .question-pane {
+    background: var(--card-dark);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .q-scroll-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 22px 14px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .q-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .q-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent);
+    padding: 3px 8px;
+    border-radius: 4px;
+    align-self: flex-start;
+  }
+
+  .bookmark-toggle {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.25rem;
+    cursor: pointer;
+    line-height: 1;
+    transition: 0.15s ease;
+  }
+  .bookmark-toggle.bookmarked {
+    color: var(--bookmark-gold);
+  }
+
+  .q-en {
+    font-size: 1.02rem;
+    line-height: 1.55;
+    font-weight: 600;
+    margin-bottom: 18px;
+    white-space: pre-wrap;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    padding: 12px 16px;
+    background: #0d1322;
+    border: 1px solid var(--card-border);
+    border-radius: 6px;
+    color: var(--text-primary);
+    cursor: pointer;
+    font-size: 0.93rem;
+    text-align: left;
+    line-height: 1.4;
+    transition: all 0.15s ease;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    background: #1e293b;
+    border-color: var(--accent);
+  }
+
+  .opt-btn:disabled {
+    cursor: default;
+  }
+
+  .opt-btn.correct {
+    background: var(--correct-bg) !important;
+    border-color: var(--correct-border) !important;
+    color: var(--correct-text) !important;
+    font-weight: 600;
+  }
+
+  .opt-btn.wrong {
+    background: var(--wrong-bg) !important;
+    border-color: var(--wrong-border) !important;
+    color: var(--wrong-text) !important;
+    font-weight: 600;
+  }
+
+  .explanation-card {
+    display: none;
+    padding: 16px 18px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    margin-bottom: 18px;
+    background: #0d1322;
+    border: 1px solid var(--card-border);
+    color: var(--text-primary);
+    white-space: pre-line;
+  }
+
+  .explanation-card.show { display: block; }
+  .explanation-card.is-correct {
+    border-left: 4px solid var(--correct-border);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.08);
+  }
+  .explanation-card.is-wrong {
+    border-left: 4px solid var(--wrong-border);
+    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.08);
+  }
+
+  .exp-status-banner {
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .exp-status-banner.correct-text { color: var(--correct-text); }
+  .exp-status-banner.wrong-text { color: var(--wrong-text); }
+
+  .exp-solution-header {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--bookmark-gold);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .exp-correct-ans-line {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .exp-inner-box {
+    background: rgba(19, 27, 46, 0.78);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+
+  .exp-inner-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--bookmark-gold);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .exp-body-text {
+    color: var(--text-primary);
+    font-size: 0.89rem;
+    line-height: 1.6;
+    white-space: pre-line;
+  }
+
+  .exp-images-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .exp-img-item {
+    max-width: 100%;
+    max-height: 320px;
+    border-radius: 8px;
+    border: 1px solid var(--card-border);
+    cursor: zoom-in;
+    object-fit: contain;
+    background: #090d16;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .exp-img-item:hover {
+    border-color: var(--accent);
+    transform: scale(1.01);
+  }
+
+  .exp-footer-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 6px;
+  }
+
+  .exp-edit-trigger {
+    background: transparent;
+    border: none;
+    color: var(--bookmark-gold);
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .exp-edit-trigger:hover {
+    background: rgba(245, 158, 11, 0.14);
+    color: #fbbf24;
+  }
+
+  /* Attempts Tracker Panel above JSON section */
+  .attempts-tracker-box {
+    margin-bottom: 10px;
+    padding: 10px 12px;
+    background: #0d1322;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .attempts-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .attempt-progress-card {
+    background: rgba(19, 27, 46, 0.9);
+    border: 1px solid var(--card-border);
+    border-radius: 6px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .attempt-progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+    border-bottom: 1px solid rgba(30, 41, 59, 0.7);
+    padding-bottom: 5px;
+  }
+
+  .attempt-progress-top strong {
+    font-size: 0.86rem;
+    color: var(--text-primary);
+  }
+
+  .attempt-progress-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding-top: 2px;
+  }
+
+  .attempts-history-list {
+    max-height: 92px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-top: 1px solid rgba(30, 41, 59, 0.7);
+    padding-top: 6px;
+  }
+
+  .attempt-history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    background: rgba(9, 13, 22, 0.65);
+    padding: 4px 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(30, 41, 59, 0.5);
+  }
+
+  /* Explanation & Image Editor Modal */
+  #exp-editor-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 13, 22, 0.85);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10002;
+    padding: 16px;
+  }
+
+  .exp-editor-modal-box {
+    background: var(--card-dark);
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 620px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 20px 22px;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.75);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .exp-editor-textarea {
+    width: 100%;
+    height: 150px;
+    background: #090d16;
+    color: var(--text-primary);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    padding: 10px 12px;
+    resize: vertical;
+    outline: none;
+  }
+  .exp-editor-textarea:focus {
+    border-color: var(--accent);
+  }
+
+  .exp-thumb-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .exp-thumb-wrap {
+    position: relative;
+    width: 96px;
+    height: 72px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--card-border);
+    background: #090d16;
+  }
+
+  .exp-thumb-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .exp-thumb-del {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(239, 68, 68, 0.9);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Image Zoom Lightbox */
+  #img-lightbox-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 8, 15, 0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10005;
+    padding: 24px;
+    cursor: zoom-out;
+  }
+  #img-lightbox-overlay img {
+    max-width: 94vw;
+    max-height: 90vh;
+    border-radius: 10px;
+    border: 1px solid var(--accent);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.85);
+  }
+
+  .nav-rail {
+    width: 82px;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .nav-bar {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 12px 8px;
+    border-left: 1px solid rgba(30, 41, 59, 0.5);
+    background: rgba(13, 19, 34, 0.45);
+    opacity: 0;
+    pointer-events: auto;
+    transition: opacity 0.2s ease;
+  }
+
+  .nav-rail:hover .nav-bar,
+  .nav-bar:hover {
+    opacity: 1;
+  }
+
+  .nav-bar.hide-after-click {
+    opacity: 0 !important;
+  }
+
+  .nav-counter {
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid #26334d;
+    background: #0d1322;
+    color: var(--text-secondary);
+    font-weight: 700;
+    font-size: 0.76rem;
+    white-space: nowrap;
+  }
+
+  .btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    cursor: pointer;
+    padding: 4px;
+    transition: all 0.15s ease;
+  }
+
+  .nav-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid #334155;
+    background: #131b2e;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    font-weight: 700;
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.12);
+    transition: all 0.15s ease;
+  }
+
+  .nav-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+  }
+
+  .btn:hover:not(:disabled) .nav-circle {
+    border-color: var(--accent);
+    background: #1e293b;
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+    transform: translateY(-1px);
+  }
+
+  .btn.primary .nav-circle {
+    border-color: #f59e0b;
+    background: rgba(245, 158, 11, 0.16);
+    color: #fbbf24;
+    box-shadow: 0 0 18px rgba(245, 158, 11, 0.28);
+  }
+
+  .btn.primary .nav-label {
+    color: #fbbf24;
+  }
+
+  .btn.primary:hover:not(:disabled) .nav-circle {
+    background: #f59e0b;
+    color: #090d16;
+    box-shadow: 0 0 22px rgba(245, 158, 11, 0.55);
+  }
+
+  .btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .sidebar {
+    background: var(--card-dark);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .sidebar-header {
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--text-secondary);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+
+  .p-node {
+    aspect-ratio: 1;
+    border: 1px solid var(--card-border);
+    border-radius: 4px;
+    background: var(--unvisited);
+    color: var(--text-primary);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.78rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .p-node.active {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+
+  .p-node.node-correct {
+    background: var(--correct-border);
+    color: #064e3b;
+    border-color: var(--correct-border);
+  }
+
+  .p-node.node-wrong {
+    background: var(--wrong-border);
+    color: #fff;
+    border-color: var(--wrong-border);
+  }
+
+  /* Right-Click Context Delete Menu on Question Palette */
+  #palette-ctx-menu {
+    position: fixed;
+    display: none;
+    z-index: 9999;
+    background: #0d1322;
+    border: 1px solid #ef4444;
+    border-radius: 6px;
+    padding: 4px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
+  }
+
+  #palette-ctx-menu button {
+    background: transparent;
+    border: none;
+    color: #fca5a5;
+    padding: 7px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: background 0.15s ease;
+  }
+
+  #palette-ctx-menu button:hover {
+    background: rgba(239, 68, 68, 0.22);
+  }
+
+  .drawer-toggle {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--card-border);
+  }
+
+  #data-drawer {
+    display: none;
+    margin-top: 10px;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  textarea {
+    width: 100%;
+    height: 90px;
+    background: #090d16;
+    color: var(--accent);
+    border: 1px solid var(--card-border);
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 0.75rem;
+    padding: 6px;
+  }
+
+  /* Custom Modal & Toast UI (Replaces blocked browser prompt/confirm/alert) */
+  #portal-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 13, 22, 0.82);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    padding: 16px;
+  }
+
+  .portal-modal-box {
+    background: var(--card-dark);
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 460px;
+    padding: 22px 24px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .portal-modal-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .portal-modal-desc {
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+    white-space: pre-wrap;
+  }
+
+  .portal-modal-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .portal-modal-field label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .portal-modal-input {
+    background: #090d16;
+    color: var(--text-primary);
+    border: 1px solid var(--card-border);
+    border-radius: 6px;
+    padding: 9px 12px;
+    font-size: 0.88rem;
+    outline: none;
+  }
+
+  .portal-modal-input:focus {
+    border-color: var(--accent);
+  }
+
+  .portal-modal-checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.83rem;
+    color: var(--text-primary);
+    cursor: pointer;
+    margin-top: 2px;
+  }
+
+  .portal-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  #portal-toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: #131b2e;
+    border: 1px solid var(--accent);
+    color: var(--text-primary);
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    display: none;
+    z-index: 10001;
+  }
+
+  @media (max-width: 820px) {
+    .main-layout { grid-template-columns: 1fr; }
+    .sidebar { order: -1; max-height: 180px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SCREEN 1: PRIMARY SUBJECTS LIST PAGE -->
+<div id="primary-subjects-screen" class="selection-screen">
+  <div class="selection-container">
+    <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 6px;">
+      <div class="selection-title">APPSC MCQs PORTAL</div>
+      <div class="selection-top-bar" style="margin-bottom: 0;">
+        <div class="filter-controls">
+          <button class="action-btn accent-btn" onclick="addNewPrimarySubject()">+ Add Primary Subject</button>
+          <button class="action-btn danger" onclick="deletePrimarySubjectPrompt()">🗑 Delete Subject</button>
+        </div>
+        <div class="filter-controls" style="margin-left: auto;">
+          <button class="action-btn" onclick="exportFullBackup()" title="Download all subjects, questions, answers &amp; bookmarks as a JSON file">⬇ Export Backup</button>
+          <button class="action-btn" onclick="document.getElementById('backup-file-input').click()" title="Restore portal data from a backup JSON file">⬆ Restore Backup</button>
+          <input type="file" id="backup-file-input" accept=".json" style="display:none" onchange="importFullBackup(event)">
+        </div>
+      </div>
+    </div>
+    <div id="primary-cards-list" style="display: flex; flex-direction: column; gap: 16px;"></div>
+  </div>
+</div>
+
+<!-- SCREEN 2: SUB-SUBJECTS / BOOKS LIST PAGE -->
+<div id="sub-subjects-screen" class="selection-screen" style="display: none;">
+  <div class="selection-container">
+    <div class="selection-top-bar">
+      <div class="filter-controls">
+        <button class="action-btn" onclick="showPrimarySubjectsScreen()">← Back to Primary Subjects</button>
+      </div>
+      <div class="filter-controls" style="margin-left: auto;">
+        <button class="action-btn accent-btn" onclick="addNewSubSubject()">+ Add Sub-Subject / Book</button>
+        <button class="action-btn danger" onclick="deleteSubSubjectPrompt()">🗑 Delete Sub-Subject</button>
+      </div>
+    </div>
+    <div id="sub-cards-list" style="display: flex; flex-direction: column; gap: 16px;"></div>
+  </div>
+</div>
+
+<!-- SCREEN 2B: HISTORICAL DIVISIONS LIST PAGE (ANCIENT AP, MEDIEVAL AP, MODERN AP) -->
+<div id="periods-screen" class="selection-screen" style="display: none;">
+  <div class="selection-container">
+    <div class="selection-top-bar">
+      <div class="filter-controls">
+        <button class="action-btn" onclick="showPrimarySubjectsScreen()">← Back to Primary Subjects</button>
+        <button class="action-btn" onclick="showSubSubjectsScreen(currentSubject)">← Sub-Subjects</button>
+      </div>
+      <div class="filter-controls" style="margin-left: auto;">
+        <button class="action-btn accent-btn" onclick="addNewPeriodCategory()">+ Add Division</button>
+        <button class="action-btn danger" onclick="deletePeriodCategoryPrompt()">🗑 Delete Division</button>
+      </div>
+    </div>
+    <div id="period-cards-list" style="display: flex; flex-direction: column; gap: 16px;"></div>
+  </div>
+</div>
+
+<!-- SCREEN 2C: CHAPTER MODULES LIST PAGE (e.g., 5. EASTERN CHALUKYAS) -->
+<div id="modules-screen" class="selection-screen" style="display: none;">
+  <div class="selection-container">
+    <div class="selection-top-bar">
+      <div class="filter-controls">
+        <button class="action-btn" onclick="showPrimarySubjectsScreen()">← Back to Primary Subjects</button>
+        <button class="action-btn" id="modules-back-btn" onclick="showPeriodsScreen(currentSubject, currentParentBook)">← Divisions</button>
+      </div>
+      <div class="filter-controls" style="margin-left: auto;">
+        <button class="action-btn accent-btn" onclick="addNewChapterModule()">+ Add Chapter Module</button>
+        <button class="action-btn danger" onclick="deleteChapterModulePrompt()">🗑 Delete Chapter Module</button>
+      </div>
+    </div>
+    <div id="module-cards-list" style="display: flex; flex-direction: column; gap: 16px;"></div>
+  </div>
+</div>
+
+<!-- SCREEN 3: QUIZ WORKSPACE -->
+<div id="quiz-workspace">
+  <header>
+    <div class="nav-row">
+      <!-- LEFT SIDE: Back Buttons + Sub-Topic/Chapter Selector + Edit/Add/Delete Sub-Topic -->
+      <div class="filter-controls">
+        <button class="action-btn" onclick="showPrimarySubjectsScreen()" title="Return to Primary Subjects Page">← Back to Primary Subjects</button>
+        <button class="action-btn" id="workspace-back-btn" onclick="navigateBackFromWorkspace()" title="Return to previous screen">← Back</button>
+        <label for="unit-select" style="font-size: 0.76rem; color: var(--text-secondary); white-space: nowrap;">Sub-Topic:</label>
+        <select id="unit-select" onchange="filterQuestions()"></select>
+        <button class="action-btn" onclick="renameCurrentUnit()" title="Rename selected Sub-Topic">✎ Edit</button>
+        <button class="action-btn accent-btn" onclick="addNewChapterUnit()" title="Create a new Sub-Topic or Chapter in this module">+ Add Sub-Topic</button>
+        <button class="action-btn danger" onclick="deleteCurrentUnit()" title="Delete this sub-topic and its questions">🗑 Delete Sub-Topic</button>
+      </div>
+
+      <!-- RIGHT SIDE: Mode Filters + Re-attempt + Score Counter -->
+      <div class="filter-controls" style="margin-left: auto;">
+        <button class="mode-badge active" id="mode-all" onclick="setViewMode('all')">All Questions</button>
+        <button class="mode-badge" id="mode-saved" onclick="setViewMode('saved')">★ Saved</button>
+        <button class="mode-badge" id="mode-wrong" onclick="setViewMode('wrong')">⚠ Wrong Qs</button>
+        <button class="mode-badge" id="mode-unattempted" onclick="setViewMode('unattempted')">Not Attempted</button>
+        <button class="action-btn danger" onclick="reattemptCurrentScope()" title="Reset answers in current view">Re-attempt</button>
+        <div class="stats-bar" id="stats-counter">Score: 0.00 / 0</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="main-layout">
+    <div class="question-pane" id="question-pane">
+      <div id="q-empty-msg" style="display: none; margin: auto; text-align: center; color: var(--text-secondary); max-width: 80%;"></div>
+      <div id="q-content-wrap" style="display: flex; flex-direction: row; flex: 1; min-height: 0; overflow: hidden;">
+        <div class="q-scroll-area">
+          <div class="q-header-row">
+            <div class="q-badge" id="q-badge">Loading...</div>
+            <button class="bookmark-toggle" id="bookmark-btn" onclick="toggleBookmark()" title="Bookmark / Save Question">★</button>
+          </div>
+          <div class="q-en" id="q-en">Loading question...</div>
+          <div class="options-list" id="options-list"></div>
+          <div class="explanation-card" id="exp-card"></div>
+        </div>
+
+        <div class="nav-rail" onmousemove="const nb=this.querySelector('.nav-bar'); if(nb) nb.classList.remove('hide-after-click');" onmouseenter="const nb=this.querySelector('.nav-bar'); if(nb) nb.classList.remove('hide-after-click');">
+          <div class="nav-bar">
+            <button class="btn primary" id="btn-next" onclick="navigate(1)" title="Next Question">
+              <span class="nav-circle">→</span>
+              <span class="nav-label">NEXT</span>
+            </button>
+            <button class="btn" id="btn-prev" onclick="navigate(-1)" title="Previous Question">
+              <span class="nav-circle">←</span>
+              <span class="nav-label">PREV</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <span title="Right-click any question number to delete it">Question Palette</span>
+        <span id="palette-count">0 Qs</span>
+      </div>
+      <div class="palette-grid" id="palette-grid"></div>
+
+      <div class="drawer-toggle">
+        <!-- Attempts Tracker Panel (Placed Above JSON Section) -->
+        <div class="attempts-tracker-box" id="attempts-tracker-box">
+          <div class="attempts-header-row">
+            <span>📊 Attempts Tracker</span>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <span class="meta-pill" id="attempt-round-badge" style="padding: 2px 8px; font-size: 0.68rem;">Round #1</span>
+              <button class="action-btn danger" style="padding: 2px 6px; font-size: 0.66rem;" onclick="resetScopeAttemptsHistory()" title="Reset attempt history for this section">Reset</button>
+            </div>
+          </div>
+          <div class="attempt-progress-card">
+            <div class="attempt-progress-top">
+              <span>Progress (Attempted / Total)</span>
+              <strong id="section-attempts-total">0 / 0 Qs</strong>
+            </div>
+            <div class="attempt-progress-bottom">
+              <span style="color: var(--correct-text);" id="section-attempts-right">✓ Right: 0</span>
+              <span style="color: var(--wrong-text);" id="section-attempts-wrong">✗ Wrong: 0</span>
+            </div>
+          </div>
+          <div class="attempts-history-list" id="attempts-history-list"></div>
+        </div>
+
+        <button class="action-btn" id="bottom-drawer-btn" style="width: 100%; font-size: 0.78rem;" onclick="handleBottomSidebarAction()">+ Append More Questions (JSON)</button>
+        <div id="data-drawer">
+          <textarea id="json-input" placeholder='Paste JSON array here... (Questions will be added to your currently selected Sub-Topic / Chapter)'></textarea>
+          <button class="action-btn" style="width: 100%; font-size: 0.8rem; background: var(--accent); color: #090d16; font-weight:600;" onclick="importCustomQuestions()">Import Into Selected Source</button>
+          <div style="display: flex; gap: 6px;">
+            <button class="action-btn danger" style="flex: 1; font-size: 0.75rem;" onclick="clearSelectedUnit()" title="Wipe questions ONLY in the currently selected Sub-Topic / Unit">Wipe Selected Unit</button>
+            <button class="action-btn danger" style="flex: 1; font-size: 0.75rem;" onclick="clearActiveSource()" title="Wipe ALL questions across all Sub-Topics in this chapter/book">Wipe All in Source</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Right-Click Delete Question Context Menu -->
+<div id="palette-ctx-menu">
+  <button id="palette-ctx-delete-btn" onclick="confirmDeletePaletteQuestion()">🗑 Delete Question</button>
+</div>
+
+<!-- Explanation & Image Editor Modal -->
+<div id="exp-editor-modal-overlay">
+  <div class="exp-editor-modal-box">
+    <div class="portal-modal-title">✎ Edit Explanation &amp; Images</div>
+    <div class="portal-modal-desc">Update the explanation text or attach diagrams/images (Upload file, paste image with Ctrl+V, or add image URL).</div>
+    <div class="portal-modal-field">
+      <label for="exp-editor-text">Explanation Text (Bullets &amp; multi-line supported)</label>
+      <textarea id="exp-editor-text" class="exp-editor-textarea" placeholder="Enter detailed explanation... (You can also press Ctrl+V here to paste an image from clipboard)"></textarea>
+    </div>
+    <div class="portal-modal-field">
+      <label>Attach Images (File Upload, Clipboard Paste Ctrl+V, or Image URL)</label>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button class="action-btn accent-btn" type="button" onclick="document.getElementById('exp-img-file-input').click()">📁 Upload Image</button>
+        <input type="file" id="exp-img-file-input" accept="image/*" multiple style="display:none" onchange="handleExpImageUpload(event)">
+        <input type="text" id="exp-img-url-input" class="portal-modal-input" style="flex: 1; min-width: 180px; padding: 5px 10px; font-size: 0.8rem;" placeholder="Or paste image URL (https://...)">
+        <button class="action-btn" type="button" onclick="addExpImageUrl()">+ Add URL</button>
+      </div>
+    </div>
+    <div class="exp-thumb-list" id="exp-editor-thumbs"></div>
+    <div class="portal-modal-actions">
+      <button class="action-btn" type="button" onclick="closeExpEditorModal()">Cancel</button>
+      <button class="action-btn accent-btn" type="button" style="background: var(--accent); color: #090d16; font-weight: 700;" onclick="saveExpEditorChanges()">Save Explanation</button>
+    </div>
+  </div>
+</div>
+
+<!-- Image Zoom Lightbox -->
+<div id="img-lightbox-overlay" onclick="this.style.display='none'">
+  <img id="img-lightbox-target" src="" alt="Explanation Zoom">
+</div>
+
+<!-- Custom Modal Dialog -->
+<div id="portal-modal-overlay">
+  <div class="portal-modal-box">
+    <div class="portal-modal-title" id="portal-modal-title">Modal Title</div>
+    <div class="portal-modal-desc" id="portal-modal-desc" style="display:none;"></div>
+    <div id="portal-modal-fields" style="display:flex; flex-direction:column; gap:12px;"></div>
+    <div class="portal-modal-actions">
+      <button class="action-btn" id="portal-modal-cancel-btn">Cancel</button>
+      <button class="action-btn accent-btn" id="portal-modal-ok-btn" style="background: var(--accent); color: #090d16; font-weight: 700;">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- Custom Toast Notification -->
+<div id="portal-toast"></div>
+
+<script>
+const ghatnachakraAllChapters = [
+  "Chapter 1: The Constitutional Development of India",
+  "Chapter 2: Constituent Assembly and Making of the Constitution",
+  "Chapter 3: Important Committees of Constituent Assembly",
+  "Chapter 4: Sources of the Constitution",
+  "Chapter 5: Parts of Indian Constitution",
+  "Chapter 6: Articles of the Constitution",
+  "Chapter 7: Schedules",
+  "Chapter 8: The Preamble",
+  "Chapter 9: The Governance System",
+  "Chapter 10: National Symbols",
+  "Chapter 11: States and Union Territories",
+  "Chapter 12: The Citizenship",
+  "Chapter 13: Fundamental Rights",
+  "Chapter 14: Directive Principles of State Policy",
+  "Chapter 15: Fundamental Duties",
+  "Chapter 16: The President",
+  "Chapter 17: The Vice-President",
+  "Chapter 18: The Council of Ministers",
+  "Chapter 19: The Attorney General and the C.A.G.",
+  "Chapter 20: Order of Precedence",
+  "Chapter 21: The Parliament (1)",
+  "Chapter 22: The Parliament (2)",
+  "Chapter 23: The Parliament (3)",
+  "Chapter 24: Parliamentary Committees",
+  "Chapter 25: The Parliamentary Act",
+  "Chapter 26: The Supreme Court",
+  "Chapter 27: The Governor",
+  "Chapter 28: The State Legislature",
+  "Chapter 29: The High Court",
+  "Chapter 30: The Centre-State Relations",
+  "Chapter 31: Emergency Provisions",
+  "Chapter 32: The Finance Commission",
+  "Chapter 33: The Planning Commission / NITI Aayog",
+  "Chapter 34: Lokpal and Important Commissions",
+  "Chapter 35: Temporary, Transitional and Special Provisions",
+  "Chapter 36: Election Commission",
+  "Chapter 37: Political Parties",
+  "Chapter 38: Constitutional Amendments",
+  "Chapter 39: Official Language",
+  "Chapter 40: Panchayati Raj and Community Development",
+  "Chapter 40A: Municipalities",
+  "Chapter 41: Special Provision for Certain Classes",
+  "Chapter 42: Miscellaneous"
+];
+
+const laxmikanthAllChapters = [
+  "Chapter 1: Historical Background",
+  "Chapter 2: Making of the Constitution",
+  "Chapter 3: Concept of the Constitution",
+  "Chapter 4: Salient Features of the Constitution",
+  "Chapter 5: Preamble of the Constitution",
+  "Chapter 6: Union and Its Territory",
+  "Chapter 7: Citizenship",
+  "Chapter 8: Fundamental Rights",
+  "Chapter 9: Directive Principles of State Policy",
+  "Chapter 10: Fundamental Duties",
+  "Chapter 11: Amendment of the Constitution",
+  "Chapter 12: Basic Structure of the Constitution",
+  "Chapter 13: Parliamentary System",
+  "Chapter 14: Federal System",
+  "Chapter 15: Centre-State Relations",
+  "Chapter 16: Inter-State Relations",
+  "Chapter 17: Emergency Provisions",
+  "Chapter 18: President",
+  "Chapter 19: Vice-President",
+  "Chapter 20: Prime Minister",
+  "Chapter 21: Central Council of Ministers",
+  "Chapter 22: Cabinet Committees",
+  "Chapter 23: Parliament",
+  "Chapter 24: Parliamentary Committees",
+  "Chapter 25: Indian Parliamentary Group",
+  "Chapter 26: Supreme Court",
+  "Chapter 27: Judicial Review",
+  "Chapter 28: Judicial Activism",
+  "Chapter 29: Public Interest Litigation",
+  "Chapter 30: Governor",
+  "Chapter 31: Chief Minister",
+  "Chapter 32: State Council of Ministers",
+  "Chapter 33: State Legislature",
+  "Chapter 34: High Court",
+  "Chapter 35: Subordinate Courts",
+  "Chapter 36: Tribunals",
+  "Chapter 37: Consumer Commissions",
+  "Chapter 38: Lok Adalats and Other Courts",
+  "Chapter 39: Panchayati Raj",
+  "Chapter 40: Municipalities",
+  "Chapter 41: Union Territories",
+  "Chapter 42: Scheduled and Tribal Areas",
+  "Chapter 43: Election Commission",
+  "Chapter 44: Union Public Service Commission",
+  "Chapter 45: State Public Service Commission",
+  "Chapter 46: Finance Commission",
+  "Chapter 47: Goods and Services Tax Council",
+  "Chapter 48: National Commission for SCs",
+  "Chapter 49: National Commission for STs",
+  "Chapter 50: National Commission for BCs",
+  "Chapter 51: Special Officer for Linguistic Minorities",
+  "Chapter 52: Comptroller and Auditor General of India",
+  "Chapter 53: Attorney General of India",
+  "Chapter 54: Advocate General of the State",
+  "Chapter 55: Constitutional Prescriptions",
+  "Chapter 56: NITI Aayog",
+  "Chapter 57: National Human Rights Commission",
+  "Chapter 58: State Human Rights Commission",
+  "Chapter 59: National Commission for Women",
+  "Chapter 60: National Commission for Protection of Child Rights",
+  "Chapter 61: National Commission for Minorities",
+  "Chapter 62: Central Information Commission",
+  "Chapter 63: State Information Commission",
+  "Chapter 64: Central Vigilance Commission",
+  "Chapter 65: Central Bureau of Investigation",
+  "Chapter 66: Lokpal and Lokayuktas",
+  "Chapter 67: National Investigation Agency",
+  "Chapter 68: National Disaster Management Authority",
+  "Chapter 69: Bar Council of India",
+  "Chapter 70: Law Commission of India",
+  "Chapter 71: Delimitation Commission of India",
+  "Chapter 72: North Eastern Council",
+  "Chapter 73: Co-operative Societies",
+  "Chapter 74: Official Language",
+  "Chapter 75: Public Services",
+  "Chapter 76: Rights and Liabilities of the Government",
+  "Chapter 77: Special Provisions Relating to Certain Classes",
+  "Chapter 78: Special Provisions for Some States",
+  "Chapter 79: Political Parties",
+  "Chapter 80: Role of Regional Parties",
+  "Chapter 81: Elections",
+  "Chapter 82: Election Laws",
+  "Chapter 83: Electoral Reforms",
+  "Chapter 84: Voting Behaviour",
+  "Chapter 85: Coalition Government",
+  "Chapter 86: Anti-Defection Law",
+  "Chapter 87: Pressure Groups",
+  "Chapter 88: National Integration",
+  "Chapter 89: Foreign Policy",
+  "Chapter 90: National Commission to Review the Working of the Constitution",
+  "Chapter 91: Landmark Judgements and Their Impact",
+  "Chapter 92: Judgements Expanding the Scope of Article 21",
+  "Chapter 93: Judgements Relating to the Amendments",
+  "Chapter 94: Important Doctrines of Constitutional Interpretation",
+  "Chapter 95: World Constitutions"
+];
+
+const prRaoAllChapters = [
+  "Chapter 1: Introduction",
+  "Chapter 2: Advent of the Europeans",
+  "Chapter 3: The Nizam and the East India Company",
+  "Chapter 4: Andhra Under Company Rule",
+  "Chapter 5: Andhra Under the British Crown",
+  "Chapter 6: Hyderabad State Between 1857 and 1911",
+  "Chapter 7: Public Awakening in Andhra",
+  "Chapter 8: Origin and Growth of the Andhra Movement",
+  "Chapter 9: Indian National Movement in Andhra",
+  "Chapter 10: Andhra in Madras Politics",
+  "Chapter 11: Political Awakening in Telangana",
+  "Chapter 12: Freedom Struggle in Telangana",
+  "Chapter 13: Police Action in Hyderabad - September 1948",
+  "Chapter 14: Formation of Andhra State",
+  "Chapter 15: Formation of Andhra Pradesh",
+  "Chapter 16: Communist Parties and Violent Uprisings",
+  "Chapter 17: Political Crises Since 1956",
+  "Chapter 18: Dismissal of N.T. Rama Rao's Government and Subsequent Developments",
+  "Chapter 19: N.T. Rama Rao's Third Ministry",
+  "Chapter 20: P.V. Narasimha Rao",
+  "Chapter 21: Split in the Telugu Desam Party",
+  "Chapter 22: N. Chandrababu Naidu's Government",
+  "Chapter 23: Telugu Literature - A Historical Review",
+  "Chapter 24: Some Prominent Personalities of Andhra",
+  "Chapter 25: Chief Ministers of Andhra Pradesh"
+];
+
+const defaultPortalCatalog = {
+  aphistory: {
+    title: "AP HISTORY & CULTURE",
+    icon: "🏛️",
+    books: {
+      teluguakademi: { title: "TELUGU AKADEMI (AP HISTORY)", icon: "📘" },
+      prrao: { title: "P.R. RAO (HISTORY OF MODERN & ANCIENT ANDHRA)", icon: "📜" },
+      aphistorybitbankmynotesother: {
+        title: "AP HISTORY BIT BANK (MY NOTES + OTHER)",
+        icon: "📘",
+        isHierarchical: true,
+        periods: {
+          ancientap: {
+            title: "1. ANCIENT AP",
+            icon: "🏺",
+            modules: {
+              easternchalukyas: { title: "5. EASTERN CHALUKYAS", icon: "📘" }
+            }
+          },
+          medievalap: {
+            title: "2. MEDIEVAL AP",
+            icon: "⚔️",
+            modules: {}
+          },
+          modernap: {
+            title: "3. MODERN AP",
+            icon: "🏛️",
+            modules: {}
+          }
+        }
+      }
+    }
+  },
+  polity: {
+    title: "INDIAN POLITY & GOVERNANCE",
+    icon: "🎯",
+    books: {
+      ghatnachakra: { title: "GHATANACHAKRA INDIAN POLITY & GOVERNANCE 2026", icon: "⚖️" },
+      core: { title: "INDIAN POLITY BIT BANK", icon: "🏛️" },
+      laksmikanthbitbank: { title: "LAKSMIKANTH BIT BANK", icon: "📘" }
+    }
+  },
+  indianhistory: {
+    title: "INDIAN HISTORY",
+    icon: "⏳",
+    books: {
+      ancient: {
+        title: "1. ANCIENT",
+        icon: "🏺",
+        isHierarchical: true,
+        periods: {
+          mynotes: { title: "1. MY NOTES", icon: "📘" },
+          othermodules: { title: "2. OTHER MODULES", icon: "📂" }
+        }
+      },
+      medieval: {
+        title: "2. MEDIEVAL",
+        icon: "⚔️",
+        isHierarchical: true,
+        periods: {
+          mynotes: { title: "1. MY NOTES", icon: "📘" },
+          othermodules: { title: "2. OTHER MODULES", icon: "📂" }
+        }
+      },
+      modern: {
+        title: "3. MODERN",
+        icon: "🏛️",
+        isHierarchical: true,
+        periods: {
+          mynotes: { title: "1. MY NOTES", icon: "📘" },
+          othermodules: { title: "2. OTHER MODULES", icon: "📂" }
+        }
+      }
+    }
+  }
+};
+
+let portalCatalog = JSON.parse(JSON.stringify(defaultPortalCatalog));
+let customUnitsStore = {};
+
+const defaultDatabase = {
+  aphistory: {
+    prrao: [],
+    aphistorybitbankmynotesother: [],
+    teluguakademi: [
+      {"unit":"Unit 2: Andhra Under British Rule","type":"Direct Conceptual MCQ","q":"In which year did the East India Company abolish the regional Board of Revenue and formally institute District Collectors to supervise district administration in the Northern Circars?","options":["1766 C.E.","1786 C.E.","1794 C.E.","1802 C.E."],"ans":2,"exp":"Section 2.3: The Board of Revenue was abolished in 1794, replacing it with the District Collector administration."},
+      {"unit":"Unit 2: Andhra Under British Rule","type":"Direct Conceptual MCQ","q":"Under the provisions of the special Act enacted in 1839, which colonial official was designated to act as the agent of the Governor over the agency hill tracts of Ganjam?","options":["District Superintendent of Police","Collector of Ganjam","District Sessions Judge","Sadar Amin"],"ans":1,"exp":"Section 2.3: The Collector of Ganjam was designated as the Governor's agent over agency areas under the Act of 1839."},
+      {"unit":"Unit 2: Andhra Under British Rule","type":"Multi-Statement (1 & 2 only)","q":"Consider the following statements regarding the Ryotwari settlement as refined and introduced by Sir Thomas Munro:\n1. The colonial administration established direct revenue relations with cultivating peasants without intermediaries.\n2. Cultivators retained alienable and inheritable title over land as long as the prescribed assessment was paid.\n3. Village headmen were empowered to periodically re-auction small peasant holdings to the highest bidders.\n\nWhich of the statements given above are correct?","options":["1 and 2 only","2 and 3 only","1 and 3 only","1, 2 and 3"],"ans":0,"exp":"Section 2.4: Ryotwari eliminated middlemen, creating direct relations and secure hereditary land rights. Statement 3 describes flaws of the village lease method."},
+      {"unit":"Unit 2: Andhra Under British Rule","type":"Negative Evaluation (Incorrect Statement)","q":"Which of the following statements regarding the administration and judicial setup under the East India Company in Andhra is INCORRECT?","options":["In 1816, the East India Company's government abolished judicial powers from District Collectors and appointed special officers to administer justice.","Minor legal disputes within a district were adjudicated in Sadar Amin courts under the jurisdiction of the District Judge.","The provincial court of appeal for civil matters was the Sadar Faujdari Adalat, while the criminal court of appeal was the Sadar Adalat.","The three main pillars of district administration under Company rule were the District Collector, Superintendent of Police, and District Judge."],"ans":2,"exp":"Section 2.3: Civil appellate court was the Sadar Adalat, and criminal appellate court was the Sadar Faujdari Adalat."},
+      {"unit":"Unit 2: Andhra Under British Rule","type":"Assertion-Reasoning","q":"Assertion (A): The traditional handloom weaving industry of Coastal Andhra experienced rapid decay and de-industrialization during the 19th century.\nReason (R): High-quality, low-priced machine-made cotton goods from British mills flooded Indian markets, while the Company administration levied oppressive loom taxes such as 'Moturpha'.","options":["Both (A) and (R) are true, and (R) is the correct explanation of (A)","Both (A) and (R) are true, but (R) is NOT the correct explanation of (A)","(A) is true, but (R) is false","(A) is false, but (R) is true"],"ans":0,"exp":"Section 2.8: Cheap machine-made fabrics devastated local weaving, and heavy taxes like Moturpha precipitated the complete decay of handlooms."},
+      {"unit":"Unit 2: Andhra Under British Rule","type":"Direct Conceptual MCQ","q":"The devastating drought of 1833 in Guntur district, which wiped out livestock and caused the deaths of approximately two lakh people, is historically known as:","options":["Nandana Famine","Dokkala Famine","Ganjam Famine","Chalisa Famine"],"ans":1,"exp":"Section 2.10: The severe drought of 1833 in Guntur is known as the Dokkala famine."},
+      {"unit":"Unit 2: Andhra Under British Rule","type":"Statement-Count","q":"Consider the following statements regarding the agrarian crisis and famines in colonial Andhra:\nI. An acute drought hit the northern districts of Madras Presidency in 1791 AD.\nII. Between 1805 and 1807, repeated famines in the Ceded Districts caused over 25,000 recorded deaths.\nIII. During the 1865-1866 Ganjam Famine, food shortages were aggravated because farmers had switched from rice to cotton cultivation during the American Civil War.\nIV. In 1834, the Company administration mandated that all peasant taxes be paid strictly in cash rather than grain.\n\nHow many of the above statements are correct?","options":["Only one","Only two","Only three","All four"],"ans":3,"exp":"Sections 2.9.A and 2.10: All four statements are factual records from the textbook."},
+      {"unit":"Unit 2: Andhra Under British Rule","type":"Direct Conceptual MCQ","q":"Which colonial official was appointed in 1844 to investigate agricultural distress, rainfall instability, and irrigation neglect in Coastal Andhra?","options":["Captain C.A. Orr","Henry Montgomery (Mount Gomery)","Sir Arthur Cotton","George Noble Taylor"],"ans":1,"exp":"Section 2.9.A: Henry Mount Gomery was appointed in 1844 to report on agricultural conditions."},
+      {"unit":"Unit 2: Andhra Under British Rule","type":"Statement-Count","q":"Consider the following engineering works associated with Sir Arthur Cotton in Andhra:\nI. The construction of the Dowleswaram project on the Godavari River (commenced 1847, completed 1852).\nII. The Bejawada anicut across the Krishna River (commenced 1852, completed 1855).\nIII. The Kurnool-Cuddapah (K.C.) Canal on the Tungabhadra River at Sunkesula.\nIV. The construction of the Prakasam Road Bridge across the Godavari in 1899.\n\nHow many of the above irrigation works were commenced or directed by Sir Arthur Cotton?","options":["Only one","Only two","Only three","All four"],"ans":2,"exp":"Section 2.9.A: Statements I, II, and III are irrigation works initiated or directed by Sir Arthur Cotton."},
+      {"unit":"Unit 2: Andhra Under British Rule","type":"Direct Conceptual MCQ","q":"Which native Indian employee, praised by Sir Arthur Cotton for his dedicated service in constructing the Dowleswaram anicut, was promoted to Assistant Engineer and awarded the title 'Rao Bahadur'?","options":["Kavali Ganganna","Veenam Veeranna","Chintala Bhimanna","Lakshmanna"],"ans":1,"exp":"Section 2.9.A: Veenam Veeranna was praised by Cotton and promoted to Assistant Engineer with the title Rao Bahadur."},
+      {"unit":"Unit 3: Social Reforms & New Literary Movements","type":"Direct Conceptual MCQ","q":"According to the Telugu Akademi textbook, where in Andhra did the modern socio-religious reform movement first originate?","options":["Guntur District","Krishna District","East Godavari District","Visakhapatnam District"],"ans":2,"exp":"Section 3.2: East Godavari in Andhra was the first Telugu-speaking region to start the reform movement."},
+      {"unit":"Unit 3: Social Reforms & New Literary Movements","type":"Direct Conceptual MCQ","q":"Who is designated in the textbook as both the 'Father of the Renaissance Movement in Colonial Andhra' and the 'Raja Ram Mohan Roy of Andhra'?","options":["Raghupathi Venkataratnam Naidu","Kandukuri Veeresalingam Pantulu","Gurajada Apparao","Komarraju Venkata Lakshmana Rao"],"ans":1,"exp":"Section 3.5: Kandukuri Veeresalingam is hailed as the Father of Andhra Renaissance."}
+    ]
+  },
+  polity: {
+    ghatnachakra: [],
+    laksmikanthbitbank: [],
+    core: [
+      {"unit":"Chapter 8: The Preamble","type":"Multi-Statement","q":"Consider the following statements regarding the Preamble to the Indian Constitution:\n1. It is based on the 'Objectives Resolution' drafted and moved by Jawaharlal Nehru.\n2. It has been amended only once, by the 42nd Constitutional Amendment Act, 1976.\n3. It is directly enforceable in a court of law.\n\nWhich of the statements given above are correct?","options":["1 and 2 only","2 and 3 only","1 and 3 only","1, 2 and 3"],"ans":0,"exp":"Statements 1 and 2 are correct. Statement 3 is incorrect because the Preamble is non-justiciable."},
+      {"unit":"Chapter 38: Constitutional Amendments","type":"Direct MCQ","q":"Which Constitutional Amendment Act substituted the phrase 'Armed Rebellion' for 'Internal Disturbance' under Article 352?","options":["42nd Amendment Act, 1976","44th Amendment Act, 1978","52nd Amendment Act, 1985","86th Amendment Act, 2002"],"ans":1,"exp":"The 44th Amendment Act, 1978 substituted 'armed rebellion' for 'internal disturbance'."}
+    ]
+  },
+  indianhistory: {
+    ancient__mynotes: [],
+    ancient__othermodules: [],
+    medieval__mynotes: [],
+    medieval__othermodules: [],
+    modern__mynotes: [],
+    modern__othermodules: []
+  }
+};
+
+let activeDatabase = {};
+let currentSubject = 'aphistory';
+let currentBook = 'teluguakademi';
+let currentParentBook = null;
+let currentPeriodKey = null;
+let currentModuleKey = null;
+let currentPath = [];
+let viewMode = 'all';
+let activeQuestions = [];
+let currentIdx = 0;
+let ctxTargetIdx = null;
+
+// Primary answers for All Questions mode vs separate practice answers for Saved & Wrong modes
+let userAnswers = {};
+let savedModeAnswers = {};
+let wrongModeAnswers = {};
+let bookmarkedKeys = new Set();
+let wrongQuestionKeys = new Set();
+let deletedQuestionKeys = new Set();
+let deletedCatalogItems = new Set();
+let questionAttemptsStore = {};
+let scopeAttemptsStore = {};
+let expEditsStore = {};
+let tempEditorImages = [];
+
+const STORAGE_KEYS = {
+  DB: 'app_master_db_permanent_store',
+  ANSWERS: 'app_user_answers_permanent_store',
+  SAVED_ANSWERS: 'app_saved_mode_answers_store',
+  WRONG_ANSWERS: 'app_wrong_mode_answers_store',
+  BOOKMARKS: 'app_user_bookmarks_permanent_store',
+  WRONG: 'app_user_wrong_permanent_store',
+  DELETED: 'app_deleted_questions_permanent_store',
+  CATALOG: 'app_portal_catalog_permanent_store',
+  UNITS: 'app_custom_units_permanent_store',
+  DELETED_CATALOG: 'app_deleted_catalog_items_store',
+  Q_ATTEMPTS: 'app_question_attempts_permanent_store',
+  SCOPE_ATTEMPTS: 'app_scope_attempts_permanent_store',
+  EXP_EDITS: 'app_explanation_edits_permanent_store'
+};
+
+// ================= INDEXEDDB STORAGE ENGINE (UNLIMITED QUOTA) =================
+const IDB_NAME = 'APPSC_MCQs_Portal_IDB';
+const IDB_STORE = 'kv_store';
+let idbInstance = null;
+let memoryStore = {};
+
+function openPortalIDB() {
+  return new Promise((resolve, reject) => {
+    if (idbInstance) { resolve(idbInstance); return; }
+    const req = indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = function(e) {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains(IDB_STORE)) {
+        db.createObjectStore(IDB_STORE);
+      }
+    };
+    req.onsuccess = function(e) {
+      idbInstance = e.target.result;
+      resolve(idbInstance);
+    };
+    req.onerror = function(e) {
+      reject(e.target.error || new Error('IndexedDB open failed'));
+    };
+  });
+}
+
+async function loadAllFromIDB() {
+  const db = await openPortalIDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(IDB_STORE, 'readonly');
+    const store = tx.objectStore(IDB_STORE);
+    const result = {};
+    const cursorReq = store.openCursor();
+    cursorReq.onsuccess = function(e) {
+      const cursor = e.target.result;
+      if (cursor) {
+        result[cursor.key] = cursor.value;
+        cursor.continue();
+      } else {
+        resolve(result);
+      }
+    };
+    cursorReq.onerror = function(e) { reject(e.target.error); };
+  });
+}
+
+function saveManyToIDB(entriesObj) {
+  return openPortalIDB().then(db => {
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(IDB_STORE, 'readwrite');
+      const store = tx.objectStore(IDB_STORE);
+      for (const [k, v] of Object.entries(entriesObj)) {
+        store.put(v, k);
+      }
+      tx.oncomplete = () => resolve();
+      tx.onerror = (e) => reject(e.target.error);
+    });
+  }).catch(err => {
+    console.error('IndexedDB save error:', err);
+    showPortalToast('Storage error: ' + err.message);
+  });
+}
+
+function getStoredItem(key) {
+  return memoryStore[key] !== undefined ? memoryStore[key] : null;
+}
+
+function makeQuestionKey(sub, bk, q) {
+  return `${sub}_${bk}_${q.unit}_${q.q}`;
+}
+
+function getActiveAnswerMap() {
+  if (viewMode === 'saved') return savedModeAnswers;
+  if (viewMode === 'wrong') return wrongModeAnswers;
+  return userAnswers;
+}
+
+/**
+ * Tree & Path Helper Functions for Arbitrary-Depth Nested Divisions/Modules
+ */
+function getNodeChildrenObj(node) {
+  if (!node) return null;
+  if (node.periods && node.modules) {
+    Object.assign(node.periods, node.modules);
+    delete node.modules;
+    return node.periods;
+  }
+  if (node.periods) return node.periods;
+  if (node.modules) return node.modules;
+  return null;
+}
+
+function ensureNodeChildrenObj(node) {
+  let children = getNodeChildrenObj(node);
+  if (!children) {
+    node.periods = {};
+    children = node.periods;
+  }
+  return children;
+}
+
+function isNodeHierarchical(node) {
+  if (!node) return false;
+  if (node.isHierarchical === false) return false;
+  if (node.isHierarchical === true || node.isDirectPeriod === true) return true;
+  const children = getNodeChildrenObj(node);
+  if (children && Object.keys(children).length > 0) return true;
+  return false;
+}
+
+function getNodeByPath(subKey, pathArray) {
+  if (!portalCatalog[subKey] || !portalCatalog[subKey].books) return null;
+  if (!pathArray || pathArray.length === 0) return null;
+  let curr = portalCatalog[subKey].books[pathArray[0]];
+  for (let i = 1; i < pathArray.length; i++) {
+    if (!curr) return null;
+    const children = getNodeChildrenObj(curr);
+    curr = children ? children[pathArray[i]] : null;
+  }
+  return curr || null;
+}
+
+function sortKeysByTitle(itemsObj) {
+  if (!itemsObj) return [];
+  return Object.keys(itemsObj).sort((a, b) => {
+    const titleA = (itemsObj[a] && itemsObj[a].title) ? itemsObj[a].title : a;
+    const titleB = (itemsObj[b] && itemsObj[b].title) ? itemsObj[b].title : b;
+    return titleA.localeCompare(titleB, undefined, { numeric: true, sensitivity: 'base' });
+  });
+}
+
+function migrateDatabaseKey(sub, oldBkKey, newBkKey) {
+  if (!sub || !oldBkKey || !newBkKey || oldBkKey === newBkKey) return;
+  if (!activeDatabase[sub]) activeDatabase[sub] = {};
+  const oldPool = activeDatabase[sub][oldBkKey];
+  if (Array.isArray(oldPool) && oldPool.length > 0) {
+    if (!activeDatabase[sub][newBkKey]) activeDatabase[sub][newBkKey] = [];
+    const existingSet = new Set(activeDatabase[sub][newBkKey].map(q => `${q.unit}__${q.q}`));
+    oldPool.forEach(q => {
+      const oldQKey = makeQuestionKey(sub, oldBkKey, q);
+      const newQKey = makeQuestionKey(sub, newBkKey, q);
+      if (!existingSet.has(`${q.unit}__${q.q}`)) {
+        activeDatabase[sub][newBkKey].push(q);
+        existingSet.add(`${q.unit}__${q.q}`);
+      }
+      if (userAnswers[oldQKey] !== undefined) {
+        if (userAnswers[newQKey] === undefined) userAnswers[newQKey] = userAnswers[oldQKey];
+        delete userAnswers[oldQKey];
+      }
+      if (savedModeAnswers[oldQKey] !== undefined) {
+        if (savedModeAnswers[newQKey] === undefined) savedModeAnswers[newQKey] = savedModeAnswers[oldQKey];
+        delete savedModeAnswers[oldQKey];
+      }
+      if (wrongModeAnswers[oldQKey] !== undefined) {
+        if (wrongModeAnswers[newQKey] === undefined) wrongModeAnswers[newQKey] = wrongModeAnswers[oldQKey];
+        delete wrongModeAnswers[oldQKey];
+      }
+      if (bookmarkedKeys.has(oldQKey)) {
+        bookmarkedKeys.delete(oldQKey);
+        bookmarkedKeys.add(newQKey);
+      }
+      if (wrongQuestionKeys.has(oldQKey)) {
+        wrongQuestionKeys.delete(oldQKey);
+        wrongQuestionKeys.add(newQKey);
+      }
+      if (deletedQuestionKeys.has(oldQKey)) {
+        deletedQuestionKeys.delete(oldQKey);
+        deletedQuestionKeys.add(newQKey);
+      }
+    });
+  }
+  delete activeDatabase[sub][oldBkKey];
+
+  const oldUnitStoreKey = `${sub}_${oldBkKey}`;
+  const newUnitStoreKey = `${sub}_${newBkKey}`;
+  if (customUnitsStore[oldUnitStoreKey] && customUnitsStore[oldUnitStoreKey].length > 0) {
+    if (!customUnitsStore[newUnitStoreKey]) customUnitsStore[newUnitStoreKey] = [];
+    customUnitsStore[oldUnitStoreKey].forEach(u => {
+      if (!customUnitsStore[newUnitStoreKey].includes(u)) {
+        customUnitsStore[newUnitStoreKey].push(u);
+      }
+    });
+    delete customUnitsStore[oldUnitStoreKey];
+  }
+}
+
+function convertLeafToHierarchical(subKey, nodePath) {
+  const node = getNodeByPath(subKey, nodePath);
+  if (!node) return;
+  node.isHierarchical = true;
+  const children = ensureNodeChildrenObj(node);
+  const compKey = nodePath.join('__');
+  const pool = (activeDatabase[subKey] && activeDatabase[subKey][compKey]) ? activeDatabase[subKey][compKey] : [];
+  const storeKey = `${subKey}_${compKey}`;
+  const customUnits = customUnitsStore[storeKey] || [];
+
+  const allUnits = [...new Set([
+    ...customUnits,
+    ...pool.map(q => (q.unit && q.unit.trim()) ? q.unit.trim() : 'General Module')
+  ])];
+
+  if (allUnits.length > 0) {
+    allUnits.forEach(u => {
+      const cKey = makeSlugKey(u);
+      if (!children[cKey]) {
+        children[cKey] = {
+          title: u.toUpperCase(),
+          icon: '📘',
+          isHierarchical: false
+        };
+      }
+      const childCompKey = [...nodePath, cKey].join('__');
+      if (!activeDatabase[subKey][childCompKey]) activeDatabase[subKey][childCompKey] = [];
+      const childStoreKey = `${subKey}_${childCompKey}`;
+      if (!customUnitsStore[childStoreKey]) customUnitsStore[childStoreKey] = [];
+      if (!customUnitsStore[childStoreKey].includes(u)) {
+        customUnitsStore[childStoreKey].push(u);
+      }
+
+      const unitQuestions = pool.filter(q => ((q.unit && q.unit.trim()) ? q.unit.trim() : 'General Module') === u);
+      unitQuestions.forEach(q => {
+        const oldQKey = makeQuestionKey(subKey, compKey, q);
+        const newQKey = makeQuestionKey(subKey, childCompKey, q);
+        activeDatabase[subKey][childCompKey].push(q);
+        if (userAnswers[oldQKey] !== undefined) {
+          userAnswers[newQKey] = userAnswers[oldQKey];
+          delete userAnswers[oldQKey];
+        }
+        if (savedModeAnswers[oldQKey] !== undefined) {
+          savedModeAnswers[newQKey] = savedModeAnswers[oldQKey];
+          delete savedModeAnswers[oldQKey];
+        }
+        if (wrongModeAnswers[oldQKey] !== undefined) {
+          wrongModeAnswers[newQKey] = wrongModeAnswers[oldQKey];
+          delete wrongModeAnswers[oldQKey];
+        }
+        if (bookmarkedKeys.has(oldQKey)) {
+          bookmarkedKeys.delete(oldQKey);
+          bookmarkedKeys.add(newQKey);
+        }
+        if (wrongQuestionKeys.has(oldQKey)) {
+          wrongQuestionKeys.delete(oldQKey);
+          wrongQuestionKeys.add(newQKey);
+        }
+        if (deletedQuestionKeys.has(oldQKey)) {
+          deletedQuestionKeys.delete(oldQKey);
+          deletedQuestionKeys.add(newQKey);
+        }
+      });
+    });
+    activeDatabase[subKey][compKey] = [];
+    delete customUnitsStore[storeKey];
+  }
+}
+
+function convertHierarchicalToLeaf(subKey, nodePath) {
+  const node = getNodeByPath(subKey, nodePath);
+  if (!node) return;
+  const children = getNodeChildrenObj(node);
+  const compKey = nodePath.join('__');
+  if (children) {
+    Object.keys(children).forEach(cKey => {
+      const childPath = [...nodePath, cKey];
+      convertHierarchicalToLeaf(subKey, childPath);
+      const childCompKey = childPath.join('__');
+      migrateDatabaseKey(subKey, childCompKey, compKey);
+      delete children[cKey];
+    });
+  }
+  node.isHierarchical = false;
+  delete node.isDirectPeriod;
+}
+
+function syncLegacyPathVars() {
+  currentParentBook = currentPath[0] || null;
+  currentPeriodKey = currentPath.length >= 2 ? currentPath[1] : null;
+  currentModuleKey = currentPath.length >= 3 ? currentPath[2] : null;
+}
+
+async function initStorage() {
+  try {
+    memoryStore = await loadAllFromIDB();
+  } catch (e) {
+    console.warn('IndexedDB unavailable, falling back to localStorage read:', e);
+    memoryStore = {};
+  }
+
+  // Automatic one-time migration from localStorage -> IndexedDB (preserves all existing Version 23 data)
+  const MIGRATION_FLAG = 'app_idb_migrated_from_ls_v1';
+  if (!memoryStore[MIGRATION_FLAG]) {
+    let migrated = false;
+    const toMigrate = {};
+    for (const k of Object.values(STORAGE_KEYS)) {
+      try {
+        const val = window.localStorage.getItem(k);
+        if (val !== null) {
+          memoryStore[k] = val;
+          toMigrate[k] = val;
+          migrated = true;
+        }
+      } catch (e) {}
+    }
+    if (migrated) {
+      toMigrate[MIGRATION_FLAG] = 'true';
+      memoryStore[MIGRATION_FLAG] = 'true';
+      await saveManyToIDB(toMigrate);
+      console.log('Migrated existing localStorage data into IndexedDB.');
+    }
+  }
+  const savedDelCat = getStoredItem(STORAGE_KEYS.DELETED_CATALOG);
+  if (savedDelCat) {
+    try { deletedCatalogItems = new Set(JSON.parse(savedDelCat)); } catch (e) { deletedCatalogItems = new Set(); }
+  }
+
+  // Load custom catalog (Primary Subjects, Sub-Subjects, Divisions & Chapter Modules)
+  const savedCatalog = getStoredItem(STORAGE_KEYS.CATALOG);
+  if (savedCatalog) {
+    try {
+      const parsedCatalog = JSON.parse(savedCatalog);
+      portalCatalog = JSON.parse(JSON.stringify(defaultPortalCatalog));
+      for (const subKey in parsedCatalog) {
+        if (!portalCatalog[subKey]) {
+          portalCatalog[subKey] = parsedCatalog[subKey];
+        } else {
+          portalCatalog[subKey].title = parsedCatalog[subKey].title || portalCatalog[subKey].title;
+          portalCatalog[subKey].icon = parsedCatalog[subKey].icon || portalCatalog[subKey].icon;
+          if (!portalCatalog[subKey].books) portalCatalog[subKey].books = {};
+          for (const bkKey in (parsedCatalog[subKey].books || {})) {
+            if (!portalCatalog[subKey].books[bkKey]) {
+              portalCatalog[subKey].books[bkKey] = parsedCatalog[subKey].books[bkKey];
+            } else {
+              const srcBk = parsedCatalog[subKey].books[bkKey];
+              const dstBk = portalCatalog[subKey].books[bkKey];
+              dstBk.title = srcBk.title || dstBk.title;
+              dstBk.icon = srcBk.icon || dstBk.icon;
+              if (srcBk.legacyTitle) dstBk.legacyTitle = srcBk.legacyTitle;
+              if (srcBk.isHierarchical !== undefined) dstBk.isHierarchical = srcBk.isHierarchical;
+              if (srcBk.periods) dstBk.periods = srcBk.periods;
+              if (srcBk.modules) dstBk.modules = srcBk.modules;
+            }
+          }
+        }
+      }
+    } catch (e) {
+      portalCatalog = JSON.parse(JSON.stringify(defaultPortalCatalog));
+    }
+  }
+
+  // Load custom created unit/chapter names
+  const savedUnits = getStoredItem(STORAGE_KEYS.UNITS);
+  if (savedUnits) {
+    try { customUnitsStore = JSON.parse(savedUnits); } catch (e) { customUnitsStore = {}; }
+  }
+
+  const savedAns = getStoredItem(STORAGE_KEYS.ANSWERS);
+  if (savedAns) {
+    try { userAnswers = JSON.parse(savedAns); } catch (e) { userAnswers = {}; }
+  }
+
+  const savedPracticeAns = getStoredItem(STORAGE_KEYS.SAVED_ANSWERS);
+  if (savedPracticeAns) {
+    try { savedModeAnswers = JSON.parse(savedPracticeAns); } catch (e) { savedModeAnswers = { ...userAnswers }; }
+  } else {
+    savedModeAnswers = { ...userAnswers };
+  }
+
+  const wrongPracticeAns = getStoredItem(STORAGE_KEYS.WRONG_ANSWERS);
+  if (wrongPracticeAns) {
+    try { wrongModeAnswers = JSON.parse(wrongPracticeAns); } catch (e) { wrongModeAnswers = { ...userAnswers }; }
+  } else {
+    wrongModeAnswers = { ...userAnswers };
+  }
+
+  const savedBookmarks = getStoredItem(STORAGE_KEYS.BOOKMARKS);
+  if (savedBookmarks) {
+    try { bookmarkedKeys = new Set(JSON.parse(savedBookmarks)); } catch (e) { bookmarkedKeys = new Set(); }
+  }
+
+  const savedWrong = getStoredItem(STORAGE_KEYS.WRONG);
+  const isFirstWrongMigration = (savedWrong === null);
+  if (savedWrong) {
+    try { wrongQuestionKeys = new Set(JSON.parse(savedWrong)); } catch (e) { wrongQuestionKeys = new Set(); }
+  }
+
+  const savedDeleted = getStoredItem(STORAGE_KEYS.DELETED);
+  if (savedDeleted) {
+    try { deletedQuestionKeys = new Set(JSON.parse(savedDeleted)); } catch (e) { deletedQuestionKeys = new Set(); }
+  }
+
+  const savedQAttempts = getStoredItem(STORAGE_KEYS.Q_ATTEMPTS);
+  if (savedQAttempts) {
+    try { questionAttemptsStore = JSON.parse(savedQAttempts); } catch (e) { questionAttemptsStore = {}; }
+  }
+
+  const savedScopeAttempts = getStoredItem(STORAGE_KEYS.SCOPE_ATTEMPTS);
+  if (savedScopeAttempts) {
+    try { scopeAttemptsStore = JSON.parse(savedScopeAttempts); } catch (e) { scopeAttemptsStore = {}; }
+  }
+
+  const savedExpEdits = getStoredItem(STORAGE_KEYS.EXP_EDITS);
+  if (savedExpEdits) {
+    try { expEditsStore = JSON.parse(savedExpEdits); } catch (e) { expEditsStore = {}; }
+  }
+
+  const savedDb = getStoredItem(STORAGE_KEYS.DB);
+  if (savedDb) {
+    try {
+      const parsedLocalDb = JSON.parse(savedDb);
+      activeDatabase = JSON.parse(JSON.stringify(defaultDatabase));
+
+      for (const sub in parsedLocalDb) {
+        if (!activeDatabase[sub]) activeDatabase[sub] = {};
+        for (const bk in parsedLocalDb[sub]) {
+          if (!activeDatabase[sub][bk] || activeDatabase[sub][bk].length === 0) {
+            activeDatabase[sub][bk] = parsedLocalDb[sub][bk];
+          } else {
+            const existingQMap = new Set(activeDatabase[sub][bk].map(q => q.q));
+            parsedLocalDb[sub][bk].forEach(q => {
+              if (!existingQMap.has(q.q)) {
+                activeDatabase[sub][bk].push(q);
+              }
+            });
+          }
+        }
+      }
+
+      if (activeDatabase.aphistory && activeDatabase.aphistory.prrao) {
+        activeDatabase.aphistory.prrao = activeDatabase.aphistory.prrao.filter(
+          q => q.unit !== "Chapter 1: The Satavahanas" && q.unit !== "Chapter 2: The Kakatiyas"
+        );
+      }
+
+      for (const sub in activeDatabase) {
+        for (const bk in activeDatabase[sub]) {
+          activeDatabase[sub][bk] = (activeDatabase[sub][bk] || []).filter(
+            q => !deletedQuestionKeys.has(makeQuestionKey(sub, bk, q))
+          );
+          (activeDatabase[sub][bk] || []).forEach(q => {
+            const k = makeQuestionKey(sub, bk, q);
+            if (expEditsStore[k]) {
+              if (expEditsStore[k].exp !== undefined) q.exp = expEditsStore[k].exp;
+              if (expEditsStore[k].expImages !== undefined) q.expImages = expEditsStore[k].expImages;
+            }
+          });
+        }
+      }
+    } catch (e) {
+      activeDatabase = JSON.parse(JSON.stringify(defaultDatabase));
+    }
+  } else {
+    activeDatabase = JSON.parse(JSON.stringify(defaultDatabase));
+  }
+
+  // Clean up & sort INDIAN HISTORY: 1. ANCIENT, 2. MEDIEVAL, 3. MODERN -> each with 1. MY NOTES and 2. OTHER MODULES
+  let ihKey = 'indianhistory';
+  for (const k in portalCatalog) {
+    if (/^indian\s*history$/i.test(portalCatalog[k].title || '') || k === 'indianhistory') {
+      ihKey = k;
+      break;
+    }
+  }
+  if (ihKey !== 'indianhistory' && portalCatalog.indianhistory) {
+    if (activeDatabase.indianhistory) {
+      for (const bk in activeDatabase.indianhistory) {
+        migrateDatabaseKey('indianhistory', bk, bk);
+      }
+    }
+    delete portalCatalog.indianhistory;
+  }
+  if (!deletedCatalogItems.has(`sub_${ihKey}`)) {
+    ['ancient', 'medieval', 'modern'].forEach(k => {
+      deletedCatalogItems.delete(`book_${ihKey}_${k}`);
+      deletedCatalogItems.delete(`deleted_${ihKey}_${k}`);
+      deletedCatalogItems.delete(`period_${ihKey}_${k}_mynotes`);
+      deletedCatalogItems.delete(`period_${ihKey}_${k}_othermodules`);
+      deletedCatalogItems.delete(`deleted_${ihKey}_${k}__mynotes`);
+      deletedCatalogItems.delete(`deleted_${ihKey}_${k}__othermodules`);
+    });
+
+    if (!portalCatalog[ihKey]) {
+      portalCatalog[ihKey] = JSON.parse(JSON.stringify(defaultPortalCatalog.indianhistory));
+    } else {
+      if (!portalCatalog[ihKey].books) portalCatalog[ihKey].books = {};
+      const ihBooks = portalCatalog[ihKey].books;
+      const standardIHPeriods = [
+        { key: 'ancient', title: '1. ANCIENT', icon: '🏺' },
+        { key: 'medieval', title: '2. MEDIEVAL', icon: '⚔️' },
+        { key: 'modern', title: '3. MODERN', icon: '🏛️' }
+      ];
+      standardIHPeriods.forEach(item => {
+        if (!deletedCatalogItems.has(`book_${ihKey}_${item.key}`) && !deletedCatalogItems.has(`deleted_${ihKey}_${item.key}`)) {
+          if (!ihBooks[item.key]) {
+            ihBooks[item.key] = {
+              title: item.title,
+              icon: item.icon,
+              isHierarchical: true,
+              periods: {
+                mynotes: { title: "1. MY NOTES", icon: "📘" },
+                othermodules: { title: "2. OTHER MODULES", icon: "📂" }
+              }
+            };
+          } else {
+            ihBooks[item.key].title = item.title;
+            ihBooks[item.key].icon = ihBooks[item.key].icon || item.icon;
+            ihBooks[item.key].isHierarchical = true;
+            delete ihBooks[item.key].isDirectPeriod;
+            const pChildren = ensureNodeChildrenObj(ihBooks[item.key]);
+            if (!deletedCatalogItems.has(`deleted_${ihKey}_${item.key}__mynotes`) && !pChildren.mynotes) {
+              pChildren.mynotes = { title: "1. MY NOTES", icon: "📘" };
+            } else if (pChildren.mynotes) {
+              pChildren.mynotes.title = "1. MY NOTES";
+            }
+            if (!deletedCatalogItems.has(`deleted_${ihKey}_${item.key}__othermodules`) && !pChildren.othermodules) {
+              pChildren.othermodules = { title: "2. OTHER MODULES", icon: "📂" };
+            } else if (pChildren.othermodules) {
+              pChildren.othermodules.title = "2. OTHER MODULES";
+            }
+          }
+        }
+      });
+
+      // Migrate loose/duplicate top-level Indian History keys (e.g. "1mynotesbasedquestions", "1ancient") into 3. MODERN -> 1. MY NOTES
+      Object.keys(ihBooks).forEach(bKey => {
+        if (!['ancient', 'medieval', 'modern'].includes(bKey)) {
+          const bTitle = ihBooks[bKey]?.title || '';
+          let targetKey = 'modern__mynotes';
+          if (/ancient/i.test(bKey) || /ancient/i.test(bTitle)) {
+            targetKey = 'ancient__mynotes';
+          } else if (/medieval|medievel/i.test(bKey) || /medieval|medievel/i.test(bTitle)) {
+            targetKey = 'medieval__mynotes';
+          }
+          migrateDatabaseKey(ihKey, bKey, targetKey);
+          delete ihBooks[bKey];
+        }
+      });
+    }
+
+    // Also migrate any loose or "__direct__" keys in activeDatabase[ihKey]
+    if (activeDatabase[ihKey]) {
+      Object.keys(activeDatabase[ihKey]).forEach(dbKey => {
+        if (dbKey.includes('__direct__')) {
+          const cleanKey = dbKey.replace(/__direct__/g, '__');
+          migrateDatabaseKey(ihKey, dbKey, cleanKey);
+        }
+      });
+      Object.keys(activeDatabase[ihKey]).forEach(dbKey => {
+        if (['ancient', 'medieval', 'modern'].includes(dbKey)) {
+          migrateDatabaseKey(ihKey, dbKey, `${dbKey}__mynotes`);
+        } else if (!/^(ancient|medieval|modern)__/.test(dbKey)) {
+          let targetKey = 'modern__mynotes';
+          if (/ancient/i.test(dbKey)) targetKey = 'ancient__mynotes';
+          else if (/medieval|medievel/i.test(dbKey)) targetKey = 'medieval__mynotes';
+          migrateDatabaseKey(ihKey, dbKey, targetKey);
+        }
+      });
+    }
+  }
+
+  // Always guarantee that AP HISTORY BIT BANK has Ancient AP, Medieval AP, Modern AP and 5. EASTERN CHALUKYAS (unless explicitly deleted)
+  if (portalCatalog.aphistory && portalCatalog.aphistory.books) {
+    let bitBankKey = 'aphistorybitbankmynotesother';
+    for (const k in portalCatalog.aphistory.books) {
+      if (/bit\s*bank/i.test(portalCatalog.aphistory.books[k].title || '') || k === 'aphistorybitbankmynotesother') {
+        bitBankKey = k;
+        break;
+      }
+    }
+    if (!deletedCatalogItems.has(`book_aphistory_${bitBankKey}`) && !deletedCatalogItems.has(`deleted_aphistory_${bitBankKey}`)) {
+      if (!portalCatalog.aphistory.books[bitBankKey]) {
+        portalCatalog.aphistory.books[bitBankKey] = JSON.parse(JSON.stringify(defaultPortalCatalog.aphistory.books.aphistorybitbankmynotesother));
+      } else {
+        const bb = portalCatalog.aphistory.books[bitBankKey];
+        bb.isHierarchical = true;
+        const bbPeriods = ensureNodeChildrenObj(bb);
+        if (!deletedCatalogItems.has(`period_aphistory_${bitBankKey}_ancientap`) && !deletedCatalogItems.has(`deleted_aphistory_${bitBankKey}__ancientap`)) {
+          if (!bbPeriods.ancientap) {
+            bbPeriods.ancientap = { title: "1. ANCIENT AP", icon: "🏺", isHierarchical: true, periods: {} };
+          } else {
+            bbPeriods.ancientap.isHierarchical = true;
+          }
+          const ancModules = ensureNodeChildrenObj(bbPeriods.ancientap);
+          if (!deletedCatalogItems.has(`module_aphistory_${bitBankKey}_ancientap_easternchalukyas`) && !deletedCatalogItems.has(`deleted_aphistory_${bitBankKey}__ancientap__easternchalukyas`) && !ancModules.easternchalukyas) {
+            ancModules.easternchalukyas = { title: "5. EASTERN CHALUKYAS", icon: "📘" };
+          }
+        }
+        if (!deletedCatalogItems.has(`period_aphistory_${bitBankKey}_medievalap`) && !deletedCatalogItems.has(`deleted_aphistory_${bitBankKey}__medievalap`)) {
+          if (!bbPeriods.medievalap) {
+            bbPeriods.medievalap = { title: "2. MEDIEVAL AP", icon: "⚔️", isHierarchical: true, periods: {} };
+          } else {
+            bbPeriods.medievalap.isHierarchical = true;
+          }
+        }
+        if (!deletedCatalogItems.has(`period_aphistory_${bitBankKey}_modernap`) && !deletedCatalogItems.has(`deleted_aphistory_${bitBankKey}__modernap`)) {
+          if (!bbPeriods.modernap) {
+            bbPeriods.modernap = { title: "3. MODERN AP", icon: "🏛️", isHierarchical: true, periods: {} };
+          } else {
+            bbPeriods.modernap.isHierarchical = true;
+          }
+        }
+      }
+    }
+  }
+
+  // Prune any catalog items that were explicitly deleted by the user (recursive)
+  function pruneDeletedNodes(subKey, childrenMap, prefixPath) {
+    if (!childrenMap) return;
+    for (const k of Object.keys(childrenMap)) {
+      const currPath = [...prefixPath, k];
+      const pathStr = currPath.join('__');
+      const isDelNew = deletedCatalogItems.has(`deleted_${subKey}_${pathStr}`);
+      const isDelBook = currPath.length === 1 && deletedCatalogItems.has(`book_${subKey}_${k}`);
+      const isDelPeriod = currPath.length === 2 && deletedCatalogItems.has(`period_${subKey}_${currPath[0]}_${k}`);
+      const isDelMod = currPath.length === 3 && deletedCatalogItems.has(`module_${subKey}_${currPath[0]}_${currPath[1]}_${k}`);
+      if (isDelNew || isDelBook || isDelPeriod || isDelMod) {
+        delete childrenMap[k];
+        continue;
+      }
+      const grandChildren = getNodeChildrenObj(childrenMap[k]);
+      if (grandChildren) {
+        pruneDeletedNodes(subKey, grandChildren, currPath);
+      }
+    }
+  }
+
+  for (const sKey of Object.keys(portalCatalog)) {
+    if (deletedCatalogItems.has(`sub_${sKey}`)) {
+      delete portalCatalog[sKey];
+      continue;
+    }
+    pruneDeletedNodes(sKey, portalCatalog[sKey].books, []);
+  }
+
+  // Ensure every catalog node at any depth has an initialized array in activeDatabase
+  function initDbForTree(subKey, childrenMap, prefixPath) {
+    if (!childrenMap) return;
+    for (const k in childrenMap) {
+      const currPath = [...prefixPath, k];
+      const compKey = currPath.join('__');
+      if (!activeDatabase[subKey][compKey]) activeDatabase[subKey][compKey] = [];
+      const grandChildren = getNodeChildrenObj(childrenMap[k]);
+      if (grandChildren) {
+        initDbForTree(subKey, grandChildren, currPath);
+      }
+    }
+  }
+
+  for (const subKey in portalCatalog) {
+    if (!activeDatabase[subKey]) activeDatabase[subKey] = {};
+    initDbForTree(subKey, portalCatalog[subKey].books, []);
+  }
+
+  // Ensure Ancient AP -> 5. EASTERN CHALUKYAS starts with 0 pre-loaded questions and 5 ready-to-use sub-topics in the dropdown
+  if (activeDatabase.aphistory) {
+    let bitBankKey = 'aphistorybitbankmynotesother';
+    for (const k in (portalCatalog.aphistory?.books || {})) {
+      if (/bit\s*bank/i.test(portalCatalog.aphistory.books[k].title || '') || k === 'aphistorybitbankmynotesother') {
+        bitBankKey = k;
+        break;
+      }
+    }
+    const ecKey = `${bitBankKey}__ancientap__easternchalukyas`;
+    if (!activeDatabase.aphistory[ecKey]) {
+      activeDatabase.aphistory[ecKey] = [];
+    } else {
+      const legacyAutoSeedUnits = new Set([
+        "1. Political History (Eastern Chalukyas)",
+        "2. Political History (Chalukya-Cholas, Velanati, Palnadu & Nellore Chodas)",
+        "4. Socio-Economic Conditions & Trade",
+        "5. Religion (Buddhism, Jainism & Hinduism)",
+        "6. Literature, Telugu Language & Architecture"
+      ]);
+      activeDatabase.aphistory[ecKey] = activeDatabase.aphistory[ecKey].filter(q => !legacyAutoSeedUnits.has(q.unit));
+    }
+
+    const ecStoreKey = `aphistory_${ecKey}`;
+    const defaultSubTopics = [
+      "1. Political",
+      "2. Administration & Judiciary",
+      "3. Socio-Economical & Trade",
+      "4. Religion",
+      "5. Literature & Architecture"
+    ];
+    if (!customUnitsStore[ecStoreKey] || customUnitsStore[ecStoreKey].length === 0) {
+      customUnitsStore[ecStoreKey] = [...defaultSubTopics];
+    } else {
+      customUnitsStore[ecStoreKey] = customUnitsStore[ecStoreKey].filter(u => ![
+        "1. Political History (Eastern Chalukyas)",
+        "2. Political History (Chalukya-Cholas, Velanati, Palnadu & Nellore Chodas)",
+        "4. Socio-Economic Conditions & Trade",
+        "5. Religion (Buddhism, Jainism & Hinduism)",
+        "6. Literature, Telugu Language & Architecture"
+      ].includes(u));
+      defaultSubTopics.forEach(t => {
+        if (!customUnitsStore[ecStoreKey].includes(t)) {
+          customUnitsStore[ecStoreKey].push(t);
+        }
+      });
+    }
+  }
+
+  if (isFirstWrongMigration) {
+    for (const sub in activeDatabase) {
+      for (const bk in activeDatabase[sub]) {
+        (activeDatabase[sub][bk] || []).forEach(q => {
+          const k = makeQuestionKey(sub, bk, q);
+          if (userAnswers[k] !== undefined && userAnswers[k] !== q.ans) {
+            wrongQuestionKeys.add(k);
+          }
+        });
+      }
+    }
+  }
+
+  saveState();
+}
+
+function saveDbState() {
+  const payload = {
+    [STORAGE_KEYS.DB]: JSON.stringify(activeDatabase),
+    [STORAGE_KEYS.CATALOG]: JSON.stringify(portalCatalog),
+    [STORAGE_KEYS.UNITS]: JSON.stringify(customUnitsStore),
+    [STORAGE_KEYS.DELETED_CATALOG]: JSON.stringify([...deletedCatalogItems])
+  };
+  Object.assign(memoryStore, payload);
+  return saveManyToIDB(payload);
+}
+
+function saveState() {
+  const payload = {
+    [STORAGE_KEYS.DB]: JSON.stringify(activeDatabase),
+    [STORAGE_KEYS.CATALOG]: JSON.stringify(portalCatalog),
+    [STORAGE_KEYS.UNITS]: JSON.stringify(customUnitsStore),
+    [STORAGE_KEYS.DELETED_CATALOG]: JSON.stringify([...deletedCatalogItems]),
+    [STORAGE_KEYS.ANSWERS]: JSON.stringify(userAnswers),
+    [STORAGE_KEYS.SAVED_ANSWERS]: JSON.stringify(savedModeAnswers),
+    [STORAGE_KEYS.WRONG_ANSWERS]: JSON.stringify(wrongModeAnswers),
+    [STORAGE_KEYS.BOOKMARKS]: JSON.stringify([...bookmarkedKeys]),
+    [STORAGE_KEYS.WRONG]: JSON.stringify([...wrongQuestionKeys]),
+    [STORAGE_KEYS.DELETED]: JSON.stringify([...deletedQuestionKeys]),
+    [STORAGE_KEYS.Q_ATTEMPTS]: JSON.stringify(questionAttemptsStore),
+    [STORAGE_KEYS.SCOPE_ATTEMPTS]: JSON.stringify(scopeAttemptsStore),
+    [STORAGE_KEYS.EXP_EDITS]: JSON.stringify(expEditsStore)
+  };
+  Object.assign(memoryStore, payload);
+  return saveManyToIDB(payload);
+}
+
+/**
+ * Custom Modal & Toast Helpers (Avoids blocked browser prompt/confirm/alert)
+ */
+let toastTimer = null;
+function showPortalToast(message) {
+  const toast = document.getElementById('portal-toast');
+  if (!toast) return;
+  toast.textContent = message;
+  toast.style.display = 'block';
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.style.display = 'none';
+  }, 3200);
+}
+
+function openPortalModal(config) {
+  const overlay = document.getElementById('portal-modal-overlay');
+  const titleEl = document.getElementById('portal-modal-title');
+  const descEl = document.getElementById('portal-modal-desc');
+  const fieldsBox = document.getElementById('portal-modal-fields');
+  const okBtn = document.getElementById('portal-modal-ok-btn');
+  const cancelBtn = document.getElementById('portal-modal-cancel-btn');
+
+  titleEl.textContent = config.title || 'Notification';
+  if (config.desc) {
+    descEl.textContent = config.desc;
+    descEl.style.display = 'block';
+  } else {
+    descEl.style.display = 'none';
+  }
+
+  fieldsBox.innerHTML = '';
+  const inputRefs = {};
+
+  (config.fields || []).forEach(field => {
+    if (field.type === 'checkbox') {
+      const label = document.createElement('label');
+      label.className = 'portal-modal-checkbox-row';
+      const chk = document.createElement('input');
+      chk.type = 'checkbox';
+      chk.checked = !!field.defaultValue;
+      inputRefs[field.id] = chk;
+      const span = document.createElement('span');
+      span.textContent = field.label;
+      label.appendChild(chk);
+      label.appendChild(span);
+      fieldsBox.appendChild(label);
+    } else if (field.type === 'select') {
+      const wrap = document.createElement('div');
+      wrap.className = 'portal-modal-field';
+      const lbl = document.createElement('label');
+      lbl.textContent = field.label;
+      const sel = document.createElement('select');
+      sel.className = 'portal-modal-input';
+      sel.style.maxWidth = '100%';
+      (field.options || []).forEach(optObj => {
+        const opt = document.createElement('option');
+        opt.value = optObj.value;
+        opt.textContent = optObj.label;
+        sel.appendChild(opt);
+      });
+      inputRefs[field.id] = sel;
+      wrap.appendChild(lbl);
+      wrap.appendChild(sel);
+      fieldsBox.appendChild(wrap);
+    } else {
+      const wrap = document.createElement('div');
+      wrap.className = 'portal-modal-field';
+      const lbl = document.createElement('label');
+      lbl.textContent = field.label;
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.className = 'portal-modal-input';
+      inp.placeholder = field.placeholder || '';
+      inp.value = field.defaultValue || '';
+      inp.onkeydown = function(ev) {
+        if (ev.key === 'Enter') okBtn.click();
+      };
+      inputRefs[field.id] = inp;
+      wrap.appendChild(lbl);
+      wrap.appendChild(inp);
+      fieldsBox.appendChild(wrap);
+    }
+  });
+
+  okBtn.textContent = config.okText || 'Confirm';
+  cancelBtn.style.display = config.hideCancel ? 'none' : 'inline-block';
+
+  function close() {
+    overlay.style.display = 'none';
+  }
+
+  cancelBtn.onclick = function() {
+    close();
+    if (config.onCancel) config.onCancel();
+  };
+
+  okBtn.onclick = function() {
+    const values = {};
+    for (const k in inputRefs) {
+      values[k] = inputRefs[k].type === 'checkbox' ? inputRefs[k].checked : inputRefs[k].value;
+    }
+    close();
+    if (config.onConfirm) config.onConfirm(values);
+  };
+
+  overlay.style.display = 'flex';
+  const firstInput = fieldsBox.querySelector('input[type="text"]');
+  if (firstInput) setTimeout(() => firstInput.focus(), 40);
+}
+
+/**
+ * Dynamic Creation of Primary Subjects, Sub-Subjects (Books), Divisions, Chapter Modules, and Sub-Topics
+ */
+function makeSlugKey(str) {
+  return str.toLowerCase().replace(/[^a-z0-9]/g, '') || ('item_' + Date.now());
+}
+
+function addNewPrimarySubject() {
+  openPortalModal({
+    title: 'Add New Primary Subject',
+    fields: [
+      { id: 'title', label: 'Primary Subject Name', placeholder: 'e.g., INDIAN ECONOMY, APPLIED STATISTICS' },
+      { id: 'icon', label: 'Icon / Emoji', defaultValue: '📚' }
+    ],
+    okText: 'Create Subject',
+    onConfirm: function(vals) {
+      if (!vals.title || !vals.title.trim()) return;
+      const cleanTitle = vals.title.trim().toUpperCase();
+      const subKey = makeSlugKey(cleanTitle);
+
+      if (portalCatalog[subKey]) {
+        showPortalToast(`Subject "${cleanTitle}" already exists!`);
+        return;
+      }
+
+      portalCatalog[subKey] = {
+        title: cleanTitle,
+        icon: (vals.icon && vals.icon.trim()) ? vals.icon.trim() : '📚',
+        books: {}
+      };
+      deletedCatalogItems.delete(`sub_${subKey}`);
+
+      if (!activeDatabase[subKey]) activeDatabase[subKey] = {};
+      saveState();
+      showPrimarySubjectsScreen();
+      showPortalToast(`Created Primary Subject "${cleanTitle}"`);
+    }
+  });
+}
+
+function addNewSubSubject() {
+  if (!currentSubject || !portalCatalog[currentSubject]) return;
+
+  openPortalModal({
+    title: `Add Sub-Subject / Book under ${portalCatalog[currentSubject].title}`,
+    fields: [
+      { id: 'title', label: 'Sub-Subject / Book Name', placeholder: 'e.g., 1. ANCIENT, AP HISTORY BIT BANK' },
+      { id: 'icon', label: 'Icon / Emoji', defaultValue: '📘' },
+      { id: 'isHierarchical', type: 'checkbox', label: 'Enable nested divisions / modules inside this', defaultValue: false }
+    ],
+    okText: 'Create Sub-Subject',
+    onConfirm: function(vals) {
+      if (!vals.title || !vals.title.trim()) return;
+      const cleanTitle = vals.title.trim().toUpperCase();
+      const bkKey = makeSlugKey(cleanTitle);
+
+      if (!portalCatalog[currentSubject].books) {
+        portalCatalog[currentSubject].books = {};
+      }
+
+      if (portalCatalog[currentSubject].books[bkKey]) {
+        showPortalToast(`Sub-Subject "${cleanTitle}" already exists!`);
+        return;
+      }
+
+      portalCatalog[currentSubject].books[bkKey] = {
+        title: cleanTitle,
+        icon: (vals.icon && vals.icon.trim()) ? vals.icon.trim() : '📘',
+        isHierarchical: !!vals.isHierarchical,
+        periods: vals.isHierarchical ? {} : undefined
+      };
+      deletedCatalogItems.delete(`book_${currentSubject}_${bkKey}`);
+      deletedCatalogItems.delete(`deleted_${currentSubject}_${bkKey}`);
+
+      if (!activeDatabase[currentSubject]) activeDatabase[currentSubject] = {};
+      if (!activeDatabase[currentSubject][bkKey]) activeDatabase[currentSubject][bkKey] = [];
+
+      saveState();
+      showSubSubjectsScreen(currentSubject);
+      showPortalToast(`Created "${cleanTitle}"`);
+    }
+  });
+}
+
+function addNewPeriodCategory() {
+  addNewChildAtCurrentPath('Division');
+}
+
+function addNewChapterModule() {
+  addNewChildAtCurrentPath('Chapter Module');
+}
+
+function addNewChildAtCurrentPath(labelType) {
+  if (!currentSubject || !currentPath || currentPath.length === 0) return;
+  const parentNode = getNodeByPath(currentSubject, currentPath);
+  if (!parentNode) return;
+
+  openPortalModal({
+    title: `Add ${labelType} under ${parentNode.title}`,
+    fields: [
+      { id: 'title', label: `${labelType} Name`, placeholder: 'e.g., 1. MY NOTES, 2. OTHER MODULES, 5. EASTERN CHALUKYAS' },
+      { id: 'icon', label: 'Icon / Emoji', defaultValue: '📘' },
+      { id: 'isHierarchical', type: 'checkbox', label: 'Enable nested divisions / modules inside this', defaultValue: false }
+    ],
+    okText: `Create ${labelType}`,
+    onConfirm: function(vals) {
+      if (!vals.title || !vals.title.trim()) return;
+      const cleanTitle = vals.title.trim().toUpperCase();
+      const childKey = makeSlugKey(cleanTitle);
+
+      parentNode.isHierarchical = true;
+      const childrenObj = ensureNodeChildrenObj(parentNode);
+      if (childrenObj[childKey]) {
+        showPortalToast(`"${cleanTitle}" already exists!`);
+        return;
+      }
+
+      childrenObj[childKey] = {
+        title: cleanTitle,
+        icon: (vals.icon && vals.icon.trim()) ? vals.icon.trim() : '📘',
+        isHierarchical: !!vals.isHierarchical,
+        periods: vals.isHierarchical ? {} : undefined
+      };
+
+      const newPath = [...currentPath, childKey];
+      const compositeKey = newPath.join('__');
+      deletedCatalogItems.delete(`deleted_${currentSubject}_${compositeKey}`);
+      if (newPath.length === 2) deletedCatalogItems.delete(`period_${currentSubject}_${newPath[0]}_${childKey}`);
+      if (newPath.length === 3) deletedCatalogItems.delete(`module_${currentSubject}_${newPath[0]}_${newPath[1]}_${childKey}`);
+
+      if (!activeDatabase[currentSubject]) activeDatabase[currentSubject] = {};
+      if (!activeDatabase[currentSubject][compositeKey]) {
+        activeDatabase[currentSubject][compositeKey] = [];
+      }
+
+      if (!vals.isHierarchical && currentSubject === 'aphistory') {
+        const storeKey = `${currentSubject}_${compositeKey}`;
+        if (!customUnitsStore[storeKey] || customUnitsStore[storeKey].length === 0) {
+          customUnitsStore[storeKey] = [
+            "1. Political",
+            "2. Administration & Judiciary",
+            "3. Socio-Economical & Trade",
+            "4. Religion",
+            "5. Literature & Architecture"
+          ];
+        }
+      }
+
+      saveState();
+      openHierarchyScreen(currentSubject, currentPath);
+      showPortalToast(`Created "${cleanTitle}"`);
+    }
+  });
+}
+
+function editHierarchyNodeModal(subKey, nodePath, refreshCallback) {
+  const node = getNodeByPath(subKey, nodePath);
+  if (!node) return;
+  const wasHierarchical = isNodeHierarchical(node);
+
+  openPortalModal({
+    title: `Edit "${node.title}"`,
+    fields: [
+      { id: 'title', label: 'Title', defaultValue: node.title },
+      { id: 'icon', label: 'Icon / Emoji', defaultValue: node.icon || '📘' },
+      { id: 'isHierarchical', type: 'checkbox', label: 'Enable nested divisions / modules inside this', defaultValue: wasHierarchical }
+    ],
+    okText: 'Save Changes',
+    onConfirm: function(vals) {
+      if (vals.title && vals.title.trim()) {
+        node.title = vals.title.trim().toUpperCase();
+      }
+      if (vals.icon && vals.icon.trim()) {
+        node.icon = vals.icon.trim();
+      }
+      const wantHierarchical = !!vals.isHierarchical;
+      if (wantHierarchical && !wasHierarchical) {
+        convertLeafToHierarchical(subKey, nodePath);
+      } else if (!wantHierarchical && wasHierarchical) {
+        convertHierarchicalToLeaf(subKey, nodePath);
+      }
+      saveState();
+      if (typeof refreshCallback === 'function') refreshCallback();
+      showPortalToast(`Updated "${node.title}"`);
+    }
+  });
+}
+
+function addNewChapterUnit() {
+  openPortalModal({
+    title: 'Add New Sub-Topic / Chapter',
+    fields: [
+      { id: 'unitName', label: 'Sub-Topic / Chapter Name', placeholder: 'e.g., 1. Political, 2. Socio-Economical, 3. Literature' }
+    ],
+    okText: 'Add Sub-Topic',
+    onConfirm: function(vals) {
+      if (!vals.unitName || !vals.unitName.trim()) return;
+      const cleanUnit = vals.unitName.trim();
+      const storeKey = `${currentSubject}_${currentBook}`;
+      if (!customUnitsStore[storeKey]) customUnitsStore[storeKey] = [];
+
+      if (!customUnitsStore[storeKey].includes(cleanUnit)) {
+        customUnitsStore[storeKey].push(cleanUnit);
+      }
+
+      saveState();
+      populateUnits();
+      document.getElementById('unit-select').value = cleanUnit;
+      filterQuestions();
+      showPortalToast(`Added Sub-Topic "${cleanUnit}"`);
+    }
+  });
+}
+
+function renameCurrentUnit() {
+  const selectedUnit = document.getElementById('unit-select').value;
+  if (selectedUnit === 'ALL') {
+    showPortalToast("Please select a specific Sub-Topic from the dropdown to rename.");
+    return;
+  }
+
+  openPortalModal({
+    title: 'Rename Sub-Topic / Chapter',
+    fields: [
+      { id: 'newName', label: 'New Sub-Topic Name', defaultValue: selectedUnit }
+    ],
+    okText: 'Save Name',
+    onConfirm: function(vals) {
+      if (!vals.newName || !vals.newName.trim()) return;
+      const cleanNew = vals.newName.trim();
+      if (cleanNew === selectedUnit) return;
+
+      const storeKey = `${currentSubject}_${currentBook}`;
+      if (!customUnitsStore[storeKey]) customUnitsStore[storeKey] = [];
+      const idx = customUnitsStore[storeKey].indexOf(selectedUnit);
+      if (idx !== -1) {
+        customUnitsStore[storeKey][idx] = cleanNew;
+      } else if (!customUnitsStore[storeKey].includes(cleanNew)) {
+        customUnitsStore[storeKey].push(cleanNew);
+      }
+
+      const pool = (activeDatabase[currentSubject] && activeDatabase[currentSubject][currentBook]) ? activeDatabase[currentSubject][currentBook] : [];
+      pool.forEach(q => {
+        if (q.unit === selectedUnit) {
+          const oldKey = getQuestionKey(q);
+          q.unit = cleanNew;
+          const newKey = getQuestionKey(q);
+
+          if (userAnswers[oldKey] !== undefined) {
+            userAnswers[newKey] = userAnswers[oldKey];
+            delete userAnswers[oldKey];
+          }
+          if (savedModeAnswers[oldKey] !== undefined) {
+            savedModeAnswers[newKey] = savedModeAnswers[oldKey];
+            delete savedModeAnswers[oldKey];
+          }
+          if (wrongModeAnswers[oldKey] !== undefined) {
+            wrongModeAnswers[newKey] = wrongModeAnswers[oldKey];
+            delete wrongModeAnswers[oldKey];
+          }
+          if (bookmarkedKeys.has(oldKey)) {
+            bookmarkedKeys.delete(oldKey);
+            bookmarkedKeys.add(newKey);
+          }
+          if (wrongQuestionKeys.has(oldKey)) {
+            wrongQuestionKeys.delete(oldKey);
+            wrongQuestionKeys.add(newKey);
+          }
+          if (questionAttemptsStore[oldKey] !== undefined) {
+            questionAttemptsStore[newKey] = questionAttemptsStore[oldKey];
+            delete questionAttemptsStore[oldKey];
+          }
+          if (expEditsStore[oldKey] !== undefined) {
+            expEditsStore[newKey] = expEditsStore[oldKey];
+            delete expEditsStore[oldKey];
+          }
+        }
+      });
+
+      saveState();
+      populateUnits();
+      document.getElementById('unit-select').value = cleanNew;
+      filterQuestions();
+      showPortalToast(`Renamed to "${cleanNew}"`);
+    }
+  });
+}
+
+/**
+ * 2-Caution Deletion Prompts for Primary Subjects, Sub-Subjects, Divisions, and Chapter Modules
+ */
+function deletePrimarySubjectPrompt() {
+  const subKeys = Object.keys(portalCatalog);
+  if (subKeys.length === 0) {
+    showPortalToast("No Primary Subjects available to delete.");
+    return;
+  }
+
+  openPortalModal({
+    title: '⚠️ Caution 1 of 2: Select Primary Subject to Delete',
+    desc: 'Select the Primary Subject you want to remove. You will be asked for a final confirmation in the next step.',
+    fields: [
+      {
+        id: 'targetSub',
+        type: 'select',
+        label: 'Primary Subject',
+        options: subKeys.map(k => ({ value: k, label: portalCatalog[k].title }))
+      }
+    ],
+    okText: 'Proceed to Caution 2 →',
+    onConfirm: function(vals) {
+      const sKey = vals.targetSub;
+      if (!sKey || !portalCatalog[sKey]) return;
+      const sTitle = portalCatalog[sKey].title;
+
+      setTimeout(() => {
+        openPortalModal({
+          title: '🚨 Caution 2 of 2: Final Confirmation',
+          desc: `Are you 100% sure you want to permanently delete "${sTitle}" and ALL its sub-subjects, chapters, and questions?\n\nThis action cannot be undone!`,
+          okText: 'Yes, Permanently Delete',
+          onConfirm: function() {
+            deletedCatalogItems.add(`sub_${sKey}`);
+            delete portalCatalog[sKey];
+            delete activeDatabase[sKey];
+            saveState();
+            showPrimarySubjectsScreen();
+            showPortalToast(`Deleted Primary Subject "${sTitle}"`);
+          }
+        });
+      }, 60);
+    }
+  });
+}
+
+function deleteSubSubjectPrompt() {
+  if (!currentSubject || !portalCatalog[currentSubject]) return;
+  const booksObj = portalCatalog[currentSubject].books || {};
+  const bookKeys = sortKeysByTitle(booksObj);
+
+  if (bookKeys.length === 0) {
+    showPortalToast("No Sub-Subjects / Books available to delete.");
+    return;
+  }
+
+  openPortalModal({
+    title: '⚠️ Caution 1 of 2: Select Sub-Subject / Book to Delete',
+    desc: `Select the Sub-Subject / Book under ${portalCatalog[currentSubject].title} that you want to remove.`,
+    fields: [
+      {
+        id: 'targetBook',
+        type: 'select',
+        label: 'Sub-Subject / Book',
+        options: bookKeys.map(k => ({ value: k, label: booksObj[k].title }))
+      }
+    ],
+    okText: 'Proceed to Caution 2 →',
+    onConfirm: function(vals) {
+      const bKey = vals.targetBook;
+      if (!bKey || !booksObj[bKey]) return;
+      const bTitle = booksObj[bKey].title;
+
+      setTimeout(() => {
+        openPortalModal({
+          title: '🚨 Caution 2 of 2: Final Confirmation',
+          desc: `Are you 100% sure you want to permanently delete "${bTitle}" and ALL its chapters and questions?\n\nThis action cannot be undone!`,
+          okText: 'Yes, Permanently Delete',
+          onConfirm: function() {
+            deletedCatalogItems.add(`book_${currentSubject}_${bKey}`);
+            deletedCatalogItems.add(`deleted_${currentSubject}_${bKey}`);
+            delete portalCatalog[currentSubject].books[bKey];
+            if (activeDatabase[currentSubject]) {
+              delete activeDatabase[currentSubject][bKey];
+              Object.keys(activeDatabase[currentSubject]).forEach(k => {
+                if (k.startsWith(`${bKey}__`)) delete activeDatabase[currentSubject][k];
+              });
+            }
+            saveState();
+            showSubSubjectsScreen(currentSubject);
+            showPortalToast(`Deleted Sub-Subject "${bTitle}"`);
+          }
+        });
+      }, 60);
+    }
+  });
+}
+
+function deletePeriodCategoryPrompt() {
+  deleteChildAtCurrentPathPrompt('Division');
+}
+
+function deleteChapterModulePrompt() {
+  deleteChildAtCurrentPathPrompt('Chapter Module');
+}
+
+function deleteChildAtCurrentPathPrompt(labelType) {
+  if (!currentSubject || !currentPath || currentPath.length === 0) return;
+  const parentNode = getNodeByPath(currentSubject, currentPath);
+  const childrenObj = getNodeChildrenObj(parentNode) || {};
+  const cKeys = sortKeysByTitle(childrenObj);
+
+  if (cKeys.length === 0) {
+    showPortalToast(`No ${labelType}s available to delete.`);
+    return;
+  }
+
+  openPortalModal({
+    title: `⚠️ Caution 1 of 2: Select ${labelType} to Delete`,
+    desc: `Select the ${labelType} you want to remove. You will be asked for a final confirmation in the next step.`,
+    fields: [
+      {
+        id: 'targetKey',
+        type: 'select',
+        label: labelType,
+        options: cKeys.map(k => ({ value: k, label: childrenObj[k].title }))
+      }
+    ],
+    okText: 'Proceed to Caution 2 →',
+    onConfirm: function(vals) {
+      const cKey = vals.targetKey;
+      if (!cKey || !childrenObj[cKey]) return;
+      const cTitle = childrenObj[cKey].title;
+      const targetPath = [...currentPath, cKey];
+      const compKey = targetPath.join('__');
+
+      setTimeout(() => {
+        openPortalModal({
+          title: '🚨 Caution 2 of 2: Final Confirmation',
+          desc: `Are you 100% sure you want to permanently delete "${cTitle}" and ALL its nested modules, sub-topics, and questions?\n\nThis action cannot be undone!`,
+          okText: 'Yes, Permanently Delete',
+          onConfirm: function() {
+            deletedCatalogItems.add(`deleted_${currentSubject}_${compKey}`);
+            if (targetPath.length === 2) deletedCatalogItems.add(`period_${currentSubject}_${targetPath[0]}_${cKey}`);
+            if (targetPath.length === 3) deletedCatalogItems.add(`module_${currentSubject}_${targetPath[0]}_${targetPath[1]}_${cKey}`);
+            delete childrenObj[cKey];
+            if (activeDatabase[currentSubject]) {
+              delete activeDatabase[currentSubject][compKey];
+              Object.keys(activeDatabase[currentSubject]).forEach(k => {
+                if (k.startsWith(`${compKey}__`)) delete activeDatabase[currentSubject][k];
+              });
+            }
+            delete customUnitsStore[`${currentSubject}_${compKey}`];
+            saveState();
+            openHierarchyScreen(currentSubject, currentPath);
+            showPortalToast(`Deleted "${cTitle}"`);
+          }
+        });
+      }, 60);
+    }
+  });
+}
+
+function exportFullBackup() {
+  const backupPayload = {
+    version: 14,
+    exportedAt: new Date().toISOString(),
+    catalog: portalCatalog,
+    customUnits: customUnitsStore,
+    database: activeDatabase,
+    answers: userAnswers,
+    savedModeAnswers: savedModeAnswers,
+    wrongModeAnswers: wrongModeAnswers,
+    bookmarks: [...bookmarkedKeys],
+    wrongQuestions: [...wrongQuestionKeys],
+    deleted: [...deletedQuestionKeys],
+    questionAttempts: questionAttemptsStore,
+    scopeAttempts: scopeAttemptsStore,
+    expEdits: expEditsStore
+  };
+
+  const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `APPSC_MCQs_Portal_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function importFullBackup(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (!data.database || !data.catalog) {
+        showPortalToast("Invalid backup file format.");
+        return;
+      }
+
+      portalCatalog = data.catalog;
+      customUnitsStore = data.customUnits || {};
+      activeDatabase = data.database;
+      userAnswers = data.answers || {};
+      savedModeAnswers = data.savedModeAnswers || { ...userAnswers };
+      wrongModeAnswers = data.wrongModeAnswers || { ...userAnswers };
+      bookmarkedKeys = new Set(data.bookmarks || []);
+      wrongQuestionKeys = new Set(data.wrongQuestions || []);
+      deletedQuestionKeys = new Set(data.deleted || []);
+      questionAttemptsStore = data.questionAttempts || {};
+      scopeAttemptsStore = data.scopeAttempts || {};
+      expEditsStore = data.expEdits || {};
+
+      saveState().then(() => initStorage()).then(() => {
+        showPrimarySubjectsScreen();
+        showPortalToast("Full portal backup restored successfully!");
+      });
+    } catch (err) {
+      showPortalToast("Error reading backup file: " + err.message);
+    }
+    event.target.value = "";
+  };
+  reader.readAsText(file);
+}
+
+function getBookUnitsList(sub, bk) {
+  const pool = (activeDatabase[sub] && activeDatabase[sub][bk]) ? activeDatabase[sub][bk] : [];
+  const storeKey = `${sub}_${bk}`;
+  const customList = customUnitsStore[storeKey] || [];
+  let baseList = [];
+  const bookTitle = (portalCatalog[sub] && portalCatalog[sub].books && portalCatalog[sub].books[bk] && portalCatalog[sub].books[bk].title) ? portalCatalog[sub].books[bk].title : '';
+  const isLaxmikanthBook = (sub === 'polity') && (
+    bk === 'laksmikanthbitbank' ||
+    /la[kx]s?m[iu]kanth|lakhsminath/i.test(bk) ||
+    /la[kx]s?m[iu]kanth|lakhsminath/i.test(bookTitle)
+  );
+  if (sub === 'polity' && (bk === 'ghatnachakra' || bk === 'core')) {
+    baseList = ghatnachakraAllChapters;
+  } else if (isLaxmikanthBook) {
+    baseList = laxmikanthAllChapters;
+  } else if (sub === 'aphistory' && bk === 'prrao') {
+    baseList = prRaoAllChapters;
+  }
+  const poolUnits = pool.map(q => q.unit).filter(Boolean);
+  const uniqueUnits = [...new Set([...baseList, ...customList, ...poolUnits])];
+
+  uniqueUnits.sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
+  return uniqueUnits;
+}
+
+function getNodeStats(sub, pathArray) {
+  const node = getNodeByPath(sub, pathArray);
+  const compKey = pathArray.join('__');
+  const directPool = (activeDatabase[sub] && activeDatabase[sub][compKey]) ? activeDatabase[sub][compKey] : [];
+  let qCount = directPool.length;
+  let topicCount = getBookUnitsList(sub, compKey).length;
+
+  const children = getNodeChildrenObj(node);
+  const childKeys = children ? Object.keys(children) : [];
+
+  if (isNodeHierarchical(node)) {
+    if (directPool.length === 0) {
+      topicCount = 0;
+    }
+    childKeys.forEach(cKey => {
+      const cStats = getNodeStats(sub, [...pathArray, cKey]);
+      qCount += cStats.qCount;
+      topicCount += cStats.topicCount;
+    });
+  }
+
+  return { qCount, topicCount, childCount: childKeys.length };
+}
+
+function getPeriodStats(sub, parentBkKey, periodKey) {
+  const pathArray = (periodKey === 'direct' || !periodKey) ? [parentBkKey] : [parentBkKey, periodKey];
+  const stats = getNodeStats(sub, pathArray);
+  return { moduleCount: stats.childCount, qCount: stats.qCount, topicCount: stats.topicCount };
+}
+
+function getBookStats(sub, bk) {
+  const pathArray = bk.includes('__') ? bk.split('__') : [bk];
+  const stats = getNodeStats(sub, pathArray);
+  return { qCount: stats.qCount, topicCount: stats.topicCount, moduleCount: stats.childCount, periodCount: stats.childCount };
+}
+
+function getSubjectStats(sub) {
+  let qCount = 0;
+  let topicCount = 0;
+  if (portalCatalog[sub] && portalCatalog[sub].books) {
+    for (const bk in portalCatalog[sub].books) {
+      const bStats = getNodeStats(sub, [bk]);
+      qCount += bStats.qCount;
+      topicCount += bStats.topicCount;
+    }
+  }
+  return { qCount, topicCount };
+}
+
+function createWideSelectionCard(iconText, headingText, pillsArray, onSelectCallback, onEditCallback) {
+  const card = document.createElement('div');
+  card.className = 'subject-wide-card';
+  card.onclick = onSelectCallback;
+
+  const leftGroup = document.createElement('div');
+  leftGroup.className = 'card-left-group';
+
+  const iconBox = document.createElement('div');
+  iconBox.className = 'card-icon-box';
+  iconBox.textContent = iconText || '📘';
+
+  const infoBox = document.createElement('div');
+  infoBox.className = 'card-info';
+
+  const heading = document.createElement('div');
+  heading.className = 'card-heading';
+  heading.textContent = headingText;
+
+  const pillsWrap = document.createElement('div');
+  pillsWrap.className = 'card-pills';
+
+  (pillsArray || []).forEach(pillLabel => {
+    const pill = document.createElement('span');
+    pill.className = 'meta-pill';
+    pill.textContent = pillLabel;
+    pillsWrap.appendChild(pill);
+  });
+
+  infoBox.appendChild(heading);
+  infoBox.appendChild(pillsWrap);
+
+  leftGroup.appendChild(iconBox);
+  leftGroup.appendChild(infoBox);
+
+  const rightCol = document.createElement('div');
+  rightCol.className = 'card-right-col';
+
+  const btn = document.createElement('button');
+  btn.className = 'card-select-btn';
+  btn.textContent = 'Select →';
+  rightCol.appendChild(btn);
+
+  if (typeof onEditCallback === 'function') {
+    const editBtn = document.createElement('button');
+    editBtn.className = 'card-edit-btn';
+    editBtn.textContent = '✎ Edit';
+    editBtn.title = 'Rename Title';
+    editBtn.onclick = function(ev) {
+      ev.stopPropagation();
+      onEditCallback();
+    };
+    rightCol.appendChild(editBtn);
+  }
+
+  card.appendChild(leftGroup);
+  card.appendChild(rightCol);
+  return card;
+}
+
+function createEmptyMessageBox(text) {
+  const box = document.createElement('div');
+  box.style.textAlign = 'center';
+  box.style.padding = '40px 20px';
+  box.style.color = 'var(--text-secondary)';
+  box.style.border = '1px dashed var(--card-border)';
+  box.style.borderRadius = '12px';
+  box.textContent = text;
+  return box;
+}
+
+function hideAllScreens() {
+  const ids = ['primary-subjects-screen', 'sub-subjects-screen', 'periods-screen', 'modules-screen', 'quiz-workspace'];
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = 'none';
+  });
+}
+
+function showPrimarySubjectsScreen() {
+  currentPath = [];
+  syncLegacyPathVars();
+  hideAllScreens();
+  document.getElementById('primary-subjects-screen').style.display = 'flex';
+
+  const listEl = document.getElementById('primary-cards-list');
+  listEl.innerHTML = '';
+
+  sortKeysByTitle(portalCatalog).forEach(subKey => {
+    const meta = portalCatalog[subKey];
+    const stats = getSubjectStats(subKey);
+    const bookCount = Object.keys(meta.books || {}).length;
+    const card = createWideSelectionCard(
+      meta.icon,
+      meta.title,
+      [`${bookCount} Sub-Subjects`, `${stats.qCount} Questions`, `${stats.topicCount} Topics`],
+      function() { showSubSubjectsScreen(subKey); },
+      function() {
+        openPortalModal({
+          title: 'Edit Primary Subject Title',
+          fields: [
+            { id: 'title', label: 'Subject Name', defaultValue: meta.title },
+            { id: 'icon', label: 'Icon / Emoji', defaultValue: meta.icon || '📚' }
+          ],
+          okText: 'Save',
+          onConfirm: function(vals) {
+            if (vals.title && vals.title.trim()) meta.title = vals.title.trim().toUpperCase();
+            if (vals.icon && vals.icon.trim()) meta.icon = vals.icon.trim();
+            saveState();
+            showPrimarySubjectsScreen();
+            showPortalToast(`Updated title to "${meta.title}"`);
+          }
+        });
+      }
+    );
+    listEl.appendChild(card);
+  });
+}
+
+function showSubSubjectsScreen(subKey) {
+  currentSubject = subKey;
+  currentPath = [];
+  syncLegacyPathVars();
+
+  hideAllScreens();
+  document.getElementById('sub-subjects-screen').style.display = 'flex';
+
+  const subMeta = portalCatalog[subKey];
+  const subTitleEl = document.getElementById('sub-screen-title');
+  if (subTitleEl) subTitleEl.textContent = subMeta ? subMeta.title : subKey.toUpperCase();
+
+  const booksObj = subMeta ? (subMeta.books || {}) : {};
+  const bookKeys = sortKeysByTitle(booksObj);
+  const listEl = document.getElementById('sub-cards-list');
+  listEl.innerHTML = '';
+
+  if (bookKeys.length === 0) {
+    listEl.appendChild(createEmptyMessageBox(`No Sub-Subjects / Books added under "${subMeta ? subMeta.title : subKey}" yet. Click "+ Add Sub-Subject / Book" above to create one!`));
+    return;
+  }
+
+  bookKeys.forEach(bkKey => {
+    const bkMeta = booksObj[bkKey];
+    const stats = getNodeStats(subKey, [bkKey]);
+    const isHier = isNodeHierarchical(bkMeta);
+    const pills = isHier
+      ? [`${stats.childCount} Modules`, `${stats.qCount} Questions`, `${stats.topicCount} Topics`]
+      : [`${stats.qCount} Questions`, `${stats.topicCount} Topics`];
+
+    const card = createWideSelectionCard(
+      bkMeta.icon,
+      bkMeta.title,
+      pills,
+      function() {
+        if (isHier) {
+          openHierarchyScreen(subKey, [bkKey]);
+        } else {
+          currentPath = [bkKey];
+          syncLegacyPathVars();
+          openQuizWorkspace(subKey, bkKey);
+        }
+      },
+      function() {
+        editHierarchyNodeModal(subKey, [bkKey], function() {
+          showSubSubjectsScreen(subKey);
+        });
+      }
+    );
+    listEl.appendChild(card);
+  });
+}
+
+function showPeriodsScreen(subKey, parentBkKey) {
+  openHierarchyScreen(subKey, [parentBkKey]);
+}
+
+function showModulesScreen(subKey, parentBkKey, periodKey) {
+  if (!periodKey || periodKey === 'direct') {
+    openHierarchyScreen(subKey, [parentBkKey]);
+  } else {
+    openHierarchyScreen(subKey, [parentBkKey, periodKey]);
+  }
+}
+
+function openHierarchyScreen(subKey, pathArray) {
+  currentSubject = subKey;
+  currentPath = [...pathArray];
+  syncLegacyPathVars();
+
+  hideAllScreens();
+  document.getElementById('modules-screen').style.display = 'flex';
+
+  const modBackBtn = document.getElementById('modules-back-btn');
+  if (modBackBtn) {
+    if (currentPath.length <= 1) {
+      modBackBtn.textContent = '← Sub-Subjects';
+      modBackBtn.onclick = function() { showSubSubjectsScreen(currentSubject); };
+    } else {
+      const parentPath = currentPath.slice(0, -1);
+      const parentNode = getNodeByPath(currentSubject, parentPath);
+      modBackBtn.textContent = `← ${parentNode ? parentNode.title : 'Back'}`;
+      modBackBtn.onclick = function() { openHierarchyScreen(currentSubject, parentPath); };
+    }
+  }
+
+  const currNode = getNodeByPath(subKey, currentPath);
+  const modTitleEl = document.getElementById('module-screen-title');
+  if (modTitleEl) modTitleEl.textContent = currNode ? currNode.title : currentPath[currentPath.length - 1].toUpperCase();
+
+  const childrenObj = currNode ? (ensureNodeChildrenObj(currNode) || {}) : {};
+  const childKeys = sortKeysByTitle(childrenObj);
+  const listEl = document.getElementById('module-cards-list');
+  listEl.innerHTML = '';
+
+  childKeys.forEach(cKey => {
+    const cMeta = childrenObj[cKey];
+    const childPath = [...currentPath, cKey];
+    const compKey = childPath.join('__');
+    const stats = getNodeStats(subKey, childPath);
+    const isHier = isNodeHierarchical(cMeta);
+    const pills = isHier
+      ? [`${stats.childCount} Modules`, `${stats.qCount} Questions`, `${stats.topicCount} Topics`]
+      : [`${stats.qCount} Questions`, `${stats.topicCount} Topics`];
+
+    const card = createWideSelectionCard(
+      cMeta.icon || '📘',
+      cMeta.title,
+      pills,
+      function() {
+        if (isHier) {
+          openHierarchyScreen(subKey, childPath);
+        } else {
+          currentPath = childPath;
+          syncLegacyPathVars();
+          openQuizWorkspace(subKey, compKey);
+        }
+      },
+      function() {
+        editHierarchyNodeModal(subKey, childPath, function() {
+          openHierarchyScreen(subKey, currentPath);
+        });
+      }
+    );
+    listEl.appendChild(card);
+  });
+
+  // Also display any direct/legacy questions stored at currentPath.join('__')
+  const currCompKey = currentPath.join('__');
+  const legacyPool = (activeDatabase[subKey] && activeDatabase[subKey][currCompKey]) ? activeDatabase[subKey][currCompKey] : [];
+  if (legacyPool.length > 0) {
+    const legacyTopics = getBookUnitsList(subKey, currCompKey).length;
+    const legacyHeading = (currNode && currNode.legacyTitle) ? currNode.legacyTitle : 'PREVIOUSLY SAVED BIT BANK TOPICS (GENERAL)';
+    const legacyCard = createWideSelectionCard(
+      '📂',
+      legacyHeading,
+      [`${legacyPool.length} Questions`, `${legacyTopics} Topics`],
+      function() {
+        openQuizWorkspace(subKey, currCompKey);
+      },
+      function() {
+        openPortalModal({
+          title: 'Edit Saved Card Title',
+          fields: [{ id: 'title', label: 'Card Title', defaultValue: legacyHeading }],
+          okText: 'Save',
+          onConfirm: function(vals) {
+            if (!vals.title || !vals.title.trim()) return;
+            if (currNode) {
+              currNode.legacyTitle = vals.title.trim().toUpperCase();
+              saveState();
+              openHierarchyScreen(subKey, currentPath);
+              showPortalToast(`Updated title to "${currNode.legacyTitle}"`);
+            }
+          }
+        });
+      }
+    );
+    listEl.appendChild(legacyCard);
+  }
+
+  if (listEl.children.length === 0) {
+    listEl.appendChild(createEmptyMessageBox(`No Modules / Divisions added under "${currNode ? currNode.title : currCompKey}" yet. Click "+ Add Chapter Module" above to create one!`));
+  }
+}
+
+function openModuleWorkspace(subKey, parentBkKey, periodKey, moduleKey) {
+  currentSubject = subKey;
+  currentPath = (!periodKey || periodKey === 'direct')
+    ? [parentBkKey, moduleKey]
+    : [parentBkKey, periodKey, moduleKey];
+  syncLegacyPathVars();
+  openQuizWorkspace(subKey, currentPath.join('__'));
+}
+
+function navigateBackFromWorkspace() {
+  if (currentPath && currentPath.length > 1) {
+    const currCompKey = currentPath.join('__');
+    if (currentBook === currCompKey) {
+      openHierarchyScreen(currentSubject, currentPath.slice(0, -1));
+    } else {
+      openHierarchyScreen(currentSubject, currentPath);
+    }
+  } else if (currentPath && currentPath.length === 1) {
+    const node = getNodeByPath(currentSubject, currentPath);
+    if (isNodeHierarchical(node) && currentBook === currentPath[0]) {
+      openHierarchyScreen(currentSubject, currentPath);
+    } else {
+      showSubSubjectsScreen(currentSubject);
+    }
+  } else {
+    showSubSubjectsScreen(currentSubject);
+  }
+}
+
+function openQuizWorkspace(subKey, bkKey) {
+  currentSubject = subKey;
+  currentBook = bkKey;
+  if (!currentPath || currentPath.length === 0) {
+    currentPath = bkKey.includes('__') ? bkKey.split('__') : [bkKey];
+    syncLegacyPathVars();
+  }
+  viewMode = 'all';
+  updateModeButtons();
+  populateUnits();
+  filterQuestions();
+  hideAllScreens();
+  const ws = document.getElementById('quiz-workspace');
+  if (ws) ws.style.display = 'flex';
+
+  const backBtn = document.getElementById('workspace-back-btn');
+  if (backBtn) {
+    if (currentPath.length > 1) {
+      const parentNode = getNodeByPath(currentSubject, currentPath.slice(0, -1));
+      backBtn.textContent = `← ${parentNode ? parentNode.title : 'Chapter Modules'}`;
+    } else {
+      backBtn.textContent = '← Sub-Subjects';
+    }
+  }
+}
+
+function setViewMode(mode) {
+  viewMode = mode;
+  updateModeButtons();
+  filterQuestions();
+}
+
+function updateModeButtons() {
+  document.getElementById('mode-all').classList.toggle('active', viewMode === 'all');
+  document.getElementById('mode-saved').classList.toggle('active', viewMode === 'saved');
+  document.getElementById('mode-wrong').classList.toggle('active', viewMode === 'wrong');
+  const unattemptedBtn = document.getElementById('mode-unattempted');
+  if (unattemptedBtn) unattemptedBtn.classList.toggle('active', viewMode === 'unattempted');
+
+  const bottomBtn = document.getElementById('bottom-drawer-btn');
+  const drawer = document.getElementById('data-drawer');
+  if (bottomBtn) {
+    if (viewMode === 'wrong') {
+      bottomBtn.textContent = '🗑 Clear All Wrong Questions';
+      bottomBtn.className = 'action-btn danger';
+      if (drawer) drawer.style.display = 'none';
+    } else if (viewMode === 'saved') {
+      bottomBtn.textContent = '🗑 Clear All Saved Questions';
+      bottomBtn.className = 'action-btn danger';
+      if (drawer) drawer.style.display = 'none';
+    } else {
+      bottomBtn.textContent = '+ Append More Questions (JSON)';
+      bottomBtn.className = 'action-btn';
+    }
+  }
+}
+
+function handleBottomSidebarAction() {
+  if (viewMode === 'wrong') {
+    if (activeQuestions.length === 0) {
+      showPortalToast("There are no Wrong Questions in this view to clear.");
+      return;
+    }
+    openPortalModal({
+      title: 'Clear All Wrong Questions?',
+      desc: `Are you sure you want to clear all ${activeQuestions.length} Wrong Questions from this list? (Your All Questions responses will remain intact)`,
+      okText: 'Clear Wrong List',
+      onConfirm: function() {
+        activeQuestions.forEach(q => {
+          const key = getQuestionKey(q);
+          wrongQuestionKeys.delete(key);
+          delete wrongModeAnswers[key];
+        });
+        saveState();
+        filterQuestions();
+        showPortalToast("Cleared Wrong Questions list.");
+      }
+    });
+  } else if (viewMode === 'saved') {
+    if (activeQuestions.length === 0) {
+      showPortalToast("There are no Saved Questions in this view to clear.");
+      return;
+    }
+    openPortalModal({
+      title: 'Clear All Saved Questions?',
+      desc: `Are you sure you want to clear all ${activeQuestions.length} Saved (Bookmarked) Questions from this list? (Your All Questions responses will remain intact)`,
+      okText: 'Clear Saved List',
+      onConfirm: function() {
+        activeQuestions.forEach(q => {
+          const key = getQuestionKey(q);
+          bookmarkedKeys.delete(key);
+          delete savedModeAnswers[key];
+        });
+        saveState();
+        filterQuestions();
+        showPortalToast("Cleared Saved Questions list.");
+      }
+    });
+  } else {
+    toggleDrawer();
+  }
+}
+
+function populateUnits() {
+  const select = document.getElementById('unit-select');
+  const prevVal = select.value;
+  select.innerHTML = '';
+
+  const allOpt = document.createElement('option');
+  allOpt.value = 'ALL';
+  allOpt.textContent = 'All Sub-Topics / Chapters';
+  select.appendChild(allOpt);
+  
+  const units = getBookUnitsList(currentSubject, currentBook);
+
+  units.forEach(u => {
+    const opt = document.createElement('option');
+    opt.value = u;
+    opt.textContent = u;
+    select.appendChild(opt);
+  });
+
+  if (units.includes(prevVal)) {
+    select.value = prevVal;
+  }
+}
+
+function getQuestionKey(q) {
+  return `${currentSubject}_${currentBook}_${q.unit}_${q.q}`;
+}
+
+function getOriginalQuestionNumber(q) {
+  const selectedUnit = document.getElementById('unit-select').value;
+  const pool = (activeDatabase[currentSubject] && activeDatabase[currentSubject][currentBook]) ? activeDatabase[currentSubject][currentBook] : [];
+  
+  // If "All Sub-Topics / Chapters" is selected, number continuously (1, 2, 3 ... up to total)
+  if (selectedUnit === 'ALL') {
+    const idxInPool = pool.indexOf(q);
+    return idxInPool !== -1 ? idxInPool + 1 : 1;
+  }
+  
+  // If a specific Sub-Topic is selected, number 1, 2, 3... within that sub-topic
+  const chapterQuestions = pool.filter(item => item.unit === q.unit);
+  const idxInChapter = chapterQuestions.indexOf(q);
+  if (idxInChapter !== -1) return idxInChapter + 1;
+  
+  const idxInPool = pool.indexOf(q);
+  return idxInPool !== -1 ? idxInPool + 1 : 1;
+}
+
+function buildFilteredPool() {
+  const selectedUnit = document.getElementById('unit-select').value;
+  let pool = (activeDatabase[currentSubject] && activeDatabase[currentSubject][currentBook]) ? activeDatabase[currentSubject][currentBook] : [];
+
+  if (selectedUnit !== 'ALL') {
+    pool = pool.filter(q => q.unit === selectedUnit);
+  }
+
+  if (viewMode === 'saved') {
+    pool = pool.filter(q => bookmarkedKeys.has(getQuestionKey(q)));
+  } else if (viewMode === 'wrong') {
+    pool = pool.filter(q => wrongQuestionKeys.has(getQuestionKey(q)));
+  } else if (viewMode === 'unattempted') {
+    pool = pool.filter(q => userAnswers[getQuestionKey(q)] === undefined);
+  }
+  return pool;
+}
+
+function filterQuestions() {
+  activeQuestions = buildFilteredPool();
+  currentIdx = 0;
+  renderPalette();
+  loadQuestion();
+  updateScore();
+}
+
+function renderPalette() {
+  const grid = document.getElementById('palette-grid');
+  document.getElementById('palette-count').textContent = `${activeQuestions.length} Qs`;
+  const answerMap = getActiveAnswerMap();
+  grid.innerHTML = '';
+
+  activeQuestions.forEach((q, i) => {
+    const key = getQuestionKey(q);
+    const ans = answerMap[key];
+    const btn = document.createElement('button');
+    btn.className = 'p-node';
+    if (ans !== undefined) {
+      btn.classList.add(ans === q.ans ? 'node-correct' : 'node-wrong');
+    }
+    btn.id = `p-node-${i}`;
+    const origNum = getOriginalQuestionNumber(q);
+    btn.textContent = origNum;
+    btn.title = `Left-click: Jump to Q${origNum} (${q.unit}) | Right-click: Delete Q${origNum}`;
+    btn.onclick = function() { jumpTo(i); };
+    btn.oncontextmenu = function(event) {
+      openPaletteContextMenu(event, i);
+      return false;
+    };
+    grid.appendChild(btn);
+  });
+}
+
+function openPaletteContextMenu(e, idx) {
+  e.preventDefault();
+  e.stopPropagation();
+  ctxTargetIdx = idx;
+
+  const targetQ = activeQuestions[idx];
+  const origNum = targetQ ? getOriginalQuestionNumber(targetQ) : (idx + 1);
+
+  const menu = document.getElementById('palette-ctx-menu');
+  const btn = document.getElementById('palette-ctx-delete-btn');
+  if (viewMode === 'wrong') {
+    btn.textContent = `🗑 Remove Q${origNum} from Wrong List`;
+  } else if (viewMode === 'saved') {
+    btn.textContent = `🗑 Remove Q${origNum} from Saved List`;
+  } else {
+    btn.textContent = `🗑 Delete Question ${origNum}`;
+  }
+  menu.style.display = 'block';
+
+  const menuWidth = menu.offsetWidth || 160;
+  const menuHeight = menu.offsetHeight || 38;
+  const posX = Math.min(e.clientX, window.innerWidth - menuWidth - 10);
+  const posY = Math.min(e.clientY, window.innerHeight - menuHeight - 10);
+
+  menu.style.left = `${Math.max(8, posX)}px`;
+  menu.style.top = `${Math.max(8, posY)}px`;
+}
+
+function hidePaletteContextMenu() {
+  const menu = document.getElementById('palette-ctx-menu');
+  if (menu) menu.style.display = 'none';
+  ctxTargetIdx = null;
+}
+
+function confirmDeletePaletteQuestion() {
+  if (ctxTargetIdx === null || ctxTargetIdx < 0 || ctxTargetIdx >= activeQuestions.length) {
+    hidePaletteContextMenu();
+    return;
+  }
+
+  const targetIndex = ctxTargetIdx;
+  const targetQ = activeQuestions[targetIndex];
+  hidePaletteContextMenu();
+
+  if (!targetQ) return;
+
+  const key = getQuestionKey(targetQ);
+
+  if (viewMode === 'wrong') {
+    wrongQuestionKeys.delete(key);
+    delete wrongModeAnswers[key];
+  } else if (viewMode === 'saved') {
+    bookmarkedKeys.delete(key);
+    delete savedModeAnswers[key];
+  } else {
+    deletedQuestionKeys.add(key);
+    wrongQuestionKeys.delete(key);
+    delete userAnswers[key];
+    delete savedModeAnswers[key];
+    delete wrongModeAnswers[key];
+    bookmarkedKeys.delete(key);
+
+    let pool = activeDatabase[currentSubject][currentBook] || [];
+    const dbIdx = pool.indexOf(targetQ);
+    if (dbIdx !== -1) {
+      pool.splice(dbIdx, 1);
+    } else {
+      activeDatabase[currentSubject][currentBook] = pool.filter(
+        item => !(item.unit === targetQ.unit && item.q === targetQ.q)
+      );
+    }
+  }
+
+  saveState();
+
+  activeQuestions = buildFilteredPool();
+  if (currentIdx > targetIndex) {
+    currentIdx--;
+  } else if (currentIdx >= activeQuestions.length) {
+    currentIdx = Math.max(0, activeQuestions.length - 1);
+  }
+
+  renderPalette();
+  loadQuestion();
+  updateScore();
+}
+
+document.addEventListener('click', hidePaletteContextMenu);
+window.addEventListener('blur', hidePaletteContextMenu);
+
+function loadQuestion() {
+  const emptyEl = document.getElementById('q-empty-msg');
+  const wrapEl = document.getElementById('q-content-wrap');
+
+  if (activeQuestions.length === 0) {
+    let emptyMsg = "No questions found for this selection. Open '+ Append More Questions (JSON)' below to paste questions!";
+    if (viewMode === 'saved') emptyMsg = "No saved questions yet. Click the ★ icon above any question to bookmark it!";
+    if (viewMode === 'wrong') emptyMsg = "Great work! There are no wrong questions recorded in this section.";
+    if (viewMode === 'unattempted') emptyMsg = "All questions in this section have been attempted! Click 'Re-attempt' in All Questions mode if you want to reset.";
+    if (selectedUnitIsEmpty()) {
+      emptyMsg = `No questions currently loaded under "${document.getElementById('unit-select').value}". Open "+ Append More Questions (JSON)" below to paste questions for this sub-topic!`;
+    }
+    if (emptyEl) {
+      emptyEl.textContent = emptyMsg;
+      emptyEl.style.display = 'block';
+    }
+    if (wrapEl) wrapEl.style.display = 'none';
+    updateAttemptsTrackerUI();
+    return;
+  }
+
+  if (emptyEl) emptyEl.style.display = 'none';
+  if (wrapEl) wrapEl.style.display = 'flex';
+
+  const q = activeQuestions[currentIdx];
+  const key = getQuestionKey(q);
+  const answerMap = getActiveAnswerMap();
+  const userChoice = answerMap[key];
+  const isAnswered = userChoice !== undefined;
+  const origNum = getOriginalQuestionNumber(q);
+
+  const cleanStem = q.q
+    .replace(/^\s*\d+[\.\)]\s*/, '')
+    .replace(/\n\s*\([a-d]\)[\s\S]*$/i, '')
+    .trim();
+
+  document.getElementById('q-badge').textContent = `${q.unit} • [${q.type || 'Standard MCQ'}]`;
+  document.getElementById('q-en').textContent = `Q${origNum}. ${cleanStem}`;
+
+  const bBtn = document.getElementById('bookmark-btn');
+  bBtn.classList.toggle('bookmarked', bookmarkedKeys.has(key));
+
+  const optsBox = document.getElementById('options-list');
+  optsBox.innerHTML = '';
+
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    if (isAnswered) {
+      if (i === q.ans) btn.classList.add('correct');
+      else if (i === userChoice) btn.classList.add('wrong');
+      btn.disabled = true;
+    }
+    btn.onclick = function() { submitAnswer(i); };
+
+    const letterSpan = document.createElement('span');
+    letterSpan.style.fontWeight = '700';
+    letterSpan.style.marginRight = '10px';
+    letterSpan.textContent = `${String.fromCharCode(65 + i)}.`;
+
+    const textSpan = document.createElement('span');
+    textSpan.textContent = opt;
+
+    btn.appendChild(letterSpan);
+    btn.appendChild(textSpan);
+    optsBox.appendChild(btn);
+  });
+
+  const expBox = document.getElementById('exp-card');
+  expBox.innerHTML = '';
+  if (isAnswered) {
+    const isCorrect = userChoice === q.ans;
+    expBox.className = `explanation-card show ${isCorrect ? 'is-correct' : 'is-wrong'}`;
+
+    const statusBanner = document.createElement('div');
+    statusBanner.className = `exp-status-banner ${isCorrect ? 'correct-text' : 'wrong-text'}`;
+    statusBanner.innerHTML = `<span>${isCorrect ? '✓ Correct! Nice!' : '✗ Incorrect Answer'}</span>`;
+
+    const solHeader = document.createElement('div');
+    solHeader.className = 'exp-solution-header';
+    solHeader.textContent = '💡 SOLUTION';
+
+    const correctAnsLine = document.createElement('div');
+    correctAnsLine.className = 'exp-correct-ans-line';
+    const ansLetter = String.fromCharCode(65 + (q.ans || 0));
+    const ansText = (q.options && q.options[q.ans] !== undefined) ? q.options[q.ans] : '';
+    correctAnsLine.textContent = `Correct Answer: ${ansLetter}) ${ansText}`;
+
+    const innerBox = document.createElement('div');
+    innerBox.className = 'exp-inner-box';
+
+    const innerTitle = document.createElement('div');
+    innerTitle.className = 'exp-inner-title';
+    innerTitle.textContent = '💡 EXPLANATION';
+
+    const bodyText = document.createElement('div');
+    bodyText.className = 'exp-body-text';
+    bodyText.textContent = q.exp || 'Reference citation.';
+
+    innerBox.appendChild(innerTitle);
+    innerBox.appendChild(bodyText);
+
+    if (Array.isArray(q.expImages) && q.expImages.length > 0) {
+      const imgGrid = document.createElement('div');
+      imgGrid.className = 'exp-images-grid';
+      q.expImages.forEach(imgSrc => {
+        const imgEl = document.createElement('img');
+        imgEl.className = 'exp-img-item';
+        imgEl.src = imgSrc;
+        imgEl.alt = 'Explanation Image';
+        imgEl.title = 'Click to enlarge';
+        imgEl.onclick = function() {
+          const lb = document.getElementById('img-lightbox-overlay');
+          const lbImg = document.getElementById('img-lightbox-target');
+          if (lb && lbImg) {
+            lbImg.src = imgSrc;
+            lb.style.display = 'flex';
+          }
+        };
+        imgGrid.appendChild(imgEl);
+      });
+      innerBox.appendChild(imgGrid);
+    }
+
+    const footerActions = document.createElement('div');
+    footerActions.className = 'exp-footer-actions';
+    const editExpBtn = document.createElement('button');
+    editExpBtn.className = 'exp-edit-trigger';
+    editExpBtn.type = 'button';
+    editExpBtn.textContent = '✎ Edit explanation & image';
+    editExpBtn.onclick = function() { openExpEditorModal(); };
+    footerActions.appendChild(editExpBtn);
+
+    expBox.appendChild(statusBanner);
+    expBox.appendChild(solHeader);
+    expBox.appendChild(correctAnsLine);
+    expBox.appendChild(innerBox);
+    expBox.appendChild(footerActions);
+  } else {
+    expBox.className = 'explanation-card';
+  }
+
+  document.getElementById('btn-prev').disabled = currentIdx === 0;
+  document.getElementById('btn-next').disabled = currentIdx === activeQuestions.length - 1;
+  const navCounter = document.getElementById('nav-counter');
+  if (navCounter) navCounter.textContent = `${currentIdx + 1}/${activeQuestions.length}`;
+
+  activeQuestions.forEach((_, i) => {
+    const node = document.getElementById(`p-node-${i}`);
+    if (node) node.classList.toggle('active', i === currentIdx);
+  });
+
+  updateAttemptsTrackerUI();
+}
+
+function selectedUnitIsEmpty() {
+  const selectedUnit = document.getElementById('unit-select').value;
+  return selectedUnit !== 'ALL' && activeQuestions.length === 0 && viewMode === 'all';
+}
+
+function submitAnswer(idx) {
+  const q = activeQuestions[currentIdx];
+  const key = getQuestionKey(q);
+  const answerMap = getActiveAnswerMap();
+  if (answerMap[key] !== undefined) return;
+
+  const isCorrect = (idx === q.ans);
+  questionAttemptsStore[key] = (questionAttemptsStore[key] || 0) + 1;
+
+  if (viewMode === 'saved') {
+    savedModeAnswers[key] = idx;
+  } else if (viewMode === 'wrong') {
+    wrongModeAnswers[key] = idx;
+  } else if (viewMode === 'all' || viewMode === 'unattempted') {
+    userAnswers[key] = idx;
+    if (savedModeAnswers[key] === undefined) savedModeAnswers[key] = idx;
+    if (!isCorrect) {
+      wrongQuestionKeys.add(key);
+      if (wrongModeAnswers[key] === undefined) wrongModeAnswers[key] = idx;
+    }
+  }
+
+  saveState();
+
+  const node = document.getElementById(`p-node-${currentIdx}`);
+  if (node) {
+    node.classList.add(isCorrect ? 'node-correct' : 'node-wrong');
+  }
+
+  updateScore();
+  loadQuestion();
+}
+
+/**
+ * Explanation & Image Editor Modal Logic (Supports Upload, Clipboard Paste Ctrl+V, and Image URLs)
+ */
+function compressImageDataUrl(dataUrl, callback) {
+  const img = new Image();
+  img.onload = function() {
+    const maxW = 950;
+    let w = img.width;
+    let h = img.height;
+    if (w > maxW) {
+      h = Math.round((h * maxW) / w);
+      w = maxW;
+    }
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0, w, h);
+    callback(canvas.toDataURL('image/jpeg', 0.82));
+  };
+  img.onerror = function() {
+    callback(dataUrl);
+  };
+  img.src = dataUrl;
+}
+
+function renderExpEditorThumbs() {
+  const box = document.getElementById('exp-editor-thumbs');
+  if (!box) return;
+  box.innerHTML = '';
+  tempEditorImages.forEach((src, idx) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'exp-thumb-wrap';
+    const img = document.createElement('img');
+    img.src = src;
+    const delBtn = document.createElement('button');
+    delBtn.className = 'exp-thumb-del';
+    delBtn.type = 'button';
+    delBtn.textContent = '✕';
+    delBtn.title = 'Remove Image';
+    delBtn.onclick = function() {
+      tempEditorImages.splice(idx, 1);
+      renderExpEditorThumbs();
+    };
+    wrap.appendChild(img);
+    wrap.appendChild(delBtn);
+    box.appendChild(wrap);
+  });
+}
+
+function openExpEditorModal() {
+  if (activeQuestions.length === 0) return;
+  const q = activeQuestions[currentIdx];
+  const overlay = document.getElementById('exp-editor-modal-overlay');
+  const txt = document.getElementById('exp-editor-text');
+  const urlInp = document.getElementById('exp-img-url-input');
+  txt.value = q.exp || '';
+  if (urlInp) urlInp.value = '';
+  tempEditorImages = Array.isArray(q.expImages) ? [...q.expImages] : [];
+  renderExpEditorThumbs();
+  overlay.style.display = 'flex';
+  setTimeout(() => txt.focus(), 40);
+}
+
+function closeExpEditorModal() {
+  const overlay = document.getElementById('exp-editor-modal-overlay');
+  if (overlay) overlay.style.display = 'none';
+}
+
+function handleExpImageUpload(event) {
+  const files = Array.from(event.target.files || []);
+  if (files.length === 0) return;
+  files.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      compressImageDataUrl(ev.target.result, function(compressed) {
+        tempEditorImages.push(compressed);
+        renderExpEditorThumbs();
+      });
+    };
+    reader.readAsDataURL(file);
+  });
+  event.target.value = '';
+}
+
+function addExpImageUrl() {
+  const urlInp = document.getElementById('exp-img-url-input');
+  if (!urlInp || !urlInp.value.trim()) return;
+  tempEditorImages.push(urlInp.value.trim());
+  urlInp.value = '';
+  renderExpEditorThumbs();
+}
+
+function saveExpEditorChanges() {
+  if (activeQuestions.length === 0) return;
+  const q = activeQuestions[currentIdx];
+  const txt = document.getElementById('exp-editor-text');
+  q.exp = txt.value;
+  q.expImages = [...tempEditorImages];
+  const key = getQuestionKey(q);
+  expEditsStore[key] = { exp: q.exp, expImages: q.expImages };
+  saveState();
+  closeExpEditorModal();
+  loadQuestion();
+  showPortalToast('Saved explanation & images!');
+}
+
+document.addEventListener('paste', function(e) {
+  const overlay = document.getElementById('exp-editor-modal-overlay');
+  if (!overlay || overlay.style.display !== 'flex') return;
+  const items = (e.clipboardData && e.clipboardData.items) ? Array.from(e.clipboardData.items) : [];
+  items.forEach(item => {
+    if (item.type && item.type.indexOf('image') !== -1) {
+      const file = item.getAsFile();
+      if (file) {
+        e.preventDefault();
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+          compressImageDataUrl(ev.target.result, function(compressed) {
+            tempEditorImages.push(compressed);
+            renderExpEditorThumbs();
+            showPortalToast('Image pasted from clipboard!');
+          });
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+  });
+});
+
+/**
+ * Attempts Tracker Logic
+ */
+function getCurrentScopeTrackerKey() {
+  const selectedUnit = document.getElementById('unit-select') ? document.getElementById('unit-select').value : 'ALL';
+  return `${currentSubject}__${currentBook}__${selectedUnit}__${viewMode}`;
+}
+
+function getScopeAttemptStats() {
+  const answerMap = getActiveAnswerMap();
+  let attempted = 0;
+  let correct = 0;
+  let wrong = 0;
+  let score = 0;
+  activeQuestions.forEach(q => {
+    const key = getQuestionKey(q);
+    const ans = answerMap[key];
+    if (ans !== undefined) {
+      attempted++;
+      if (ans === q.ans) {
+        correct++;
+        score += 1.0;
+      } else {
+        wrong++;
+        score -= 0.33;
+      }
+    }
+  });
+  return {
+    attempted,
+    total: activeQuestions.length,
+    correct,
+    wrong,
+    netScore: Math.max(0, score).toFixed(2),
+    accuracy: attempted > 0 ? Math.round((correct / attempted) * 100) : 0
+  };
+}
+
+function updateAttemptsTrackerUI() {
+  const scopeKey = getCurrentScopeTrackerKey();
+  const record = scopeAttemptsStore[scopeKey] || { round: 1, history: [] };
+  const roundBadge = document.getElementById('attempt-round-badge');
+  if (roundBadge) roundBadge.textContent = `Round #${record.round || 1}`;
+
+  const st = getScopeAttemptStats();
+  const totalEl = document.getElementById('section-attempts-total');
+  if (totalEl) {
+    totalEl.textContent = `${st.attempted} / ${st.total} Qs`;
+  }
+  const rightEl = document.getElementById('section-attempts-right');
+  if (rightEl) {
+    rightEl.textContent = `✓ Right: ${st.correct}`;
+  }
+  const wrongEl = document.getElementById('section-attempts-wrong');
+  if (wrongEl) {
+    wrongEl.textContent = `✗ Wrong: ${st.wrong}`;
+  }
+
+  const histBox = document.getElementById('attempts-history-list');
+  if (histBox) {
+    histBox.innerHTML = '';
+    const hist = record.history || [];
+    if (hist.length === 0) {
+      const emptyItem = document.createElement('div');
+      emptyItem.style.fontSize = '0.7rem';
+      emptyItem.style.color = 'var(--text-secondary)';
+      emptyItem.style.textAlign = 'center';
+      emptyItem.textContent = 'No completed re-attempt rounds yet.';
+      histBox.appendChild(emptyItem);
+    } else {
+      hist.slice().reverse().forEach(h => {
+        const row = document.createElement('div');
+        row.className = 'attempt-history-item';
+        row.innerHTML = `<span><strong>Attempt #${h.round}</strong> (${h.attempted}/${h.total} Qs • ✓${h.correct} ✗${h.wrong})</span><span style="color:var(--accent); font-weight:700;">${h.score} pts • ${h.accuracy}%</span>`;
+        histBox.appendChild(row);
+      });
+    }
+  }
+}
+
+function logCurrentScopeAttemptRound() {
+  const st = getScopeAttemptStats();
+  if (st.attempted === 0) return;
+  const scopeKey = getCurrentScopeTrackerKey();
+  if (!scopeAttemptsStore[scopeKey]) {
+    scopeAttemptsStore[scopeKey] = { round: 1, history: [] };
+  }
+  const rec = scopeAttemptsStore[scopeKey];
+  rec.history.push({
+    round: rec.round,
+    score: st.netScore,
+    total: st.total,
+    attempted: st.attempted,
+    correct: st.correct,
+    wrong: st.wrong,
+    accuracy: st.accuracy,
+    date: new Date().toLocaleDateString()
+  });
+  rec.round = (rec.round || 1) + 1;
+}
+
+function resetScopeAttemptsHistory() {
+  const scopeKey = getCurrentScopeTrackerKey();
+  delete scopeAttemptsStore[scopeKey];
+  activeQuestions.forEach(q => {
+    delete questionAttemptsStore[getQuestionKey(q)];
+  });
+  saveState();
+  updateAttemptsTrackerUI();
+  showPortalToast('Reset attempt tracker for this section.');
+}
+
+function toggleBookmark() {
+  if (activeQuestions.length === 0) return;
+  const q = activeQuestions[currentIdx];
+  const key = getQuestionKey(q);
+
+  if (bookmarkedKeys.has(key)) {
+    bookmarkedKeys.delete(key);
+  } else {
+    bookmarkedKeys.add(key);
+    if (savedModeAnswers[key] === undefined && userAnswers[key] !== undefined) {
+      savedModeAnswers[key] = userAnswers[key];
+    }
+  }
+  saveState();
+  document.getElementById('bookmark-btn').classList.toggle('bookmarked', bookmarkedKeys.has(key));
+}
+
+function updateScore() {
+  let score = 0;
+  const answerMap = getActiveAnswerMap();
+  activeQuestions.forEach(q => {
+    const key = getQuestionKey(q);
+    const ans = answerMap[key];
+    if (ans !== undefined) {
+      if (ans === q.ans) score += 1.0;
+      else score -= 0.33;
+    }
+  });
+
+  const netScore = Math.max(0, score).toFixed(2);
+  document.getElementById('stats-counter').textContent = `Score: ${netScore} / ${activeQuestions.length}`;
+  updateAttemptsTrackerUI();
+}
+
+function jumpTo(idx) {
+  currentIdx = idx;
+  loadQuestion();
+}
+
+function navigate(delta) {
+  if (document.activeElement) document.activeElement.blur();
+  const navBar = document.querySelector('.nav-bar');
+  if (navBar) navBar.classList.add('hide-after-click');
+  const next = currentIdx + delta;
+  if (next >= 0 && next < activeQuestions.length) {
+    currentIdx = next;
+    loadQuestion();
+  }
+}
+
+function reattemptCurrentScope() {
+  if (activeQuestions.length === 0) return;
+
+  if (viewMode === 'saved') {
+    openPortalModal({
+      title: 'Re-attempt ★ Saved Questions?',
+      desc: 'Reset your practice answers in ★ Saved mode to re-attempt? (Your previous responses in All Questions mode will NOT be altered, and this round will be logged in the Attempts Tracker)',
+      okText: 'Reset Saved Practice',
+      onConfirm: function() {
+        logCurrentScopeAttemptRound();
+        activeQuestions.forEach(q => {
+          delete savedModeAnswers[getQuestionKey(q)];
+        });
+        saveState();
+        currentIdx = 0;
+        renderPalette();
+        loadQuestion();
+        updateScore();
+      }
+    });
+  } else if (viewMode === 'wrong') {
+    openPortalModal({
+      title: 'Re-attempt ⚠ Wrong Questions?',
+      desc: 'Reset your practice answers in ⚠ Wrong Qs mode to re-attempt? (Your previous responses in All Questions mode will NOT be altered, and this round will be logged in the Attempts Tracker)',
+      okText: 'Reset Wrong Practice',
+      onConfirm: function() {
+        logCurrentScopeAttemptRound();
+        activeQuestions.forEach(q => {
+          delete wrongModeAnswers[getQuestionKey(q)];
+        });
+        saveState();
+        currentIdx = 0;
+        renderPalette();
+        loadQuestion();
+        updateScore();
+      }
+    });
+  } else {
+    openPortalModal({
+      title: 'Re-attempt Current View?',
+      desc: 'Do you want to reset your submitted answers in All Questions mode for this Sub-Topic / Chapter? (Your current round score will be logged in the Attempts Tracker)',
+      okText: 'Reset Answers',
+      onConfirm: function() {
+        logCurrentScopeAttemptRound();
+        activeQuestions.forEach(q => {
+          delete userAnswers[getQuestionKey(q)];
+        });
+        saveState();
+        currentIdx = 0;
+        renderPalette();
+        loadQuestion();
+        updateScore();
+      }
+    });
+  }
+}
+
+function toggleDrawer() {
+  const drawer = document.getElementById('data-drawer');
+  drawer.style.display = (drawer.style.display === 'flex') ? 'none' : 'flex';
+}
+
+function deleteCurrentUnit() {
+  const selectedUnit = document.getElementById('unit-select').value;
+  
+  if (selectedUnit === 'ALL') {
+    showPortalToast("Please select a specific sub-topic or chapter from the dropdown to delete.");
+    return;
+  }
+
+  openPortalModal({
+    title: 'Delete Sub-Topic / Chapter?',
+    desc: `Are you sure you want to permanently delete "${selectedUnit}" and all its questions?`,
+    okText: 'Delete Permanently',
+    onConfirm: function() {
+      let pool = activeDatabase[currentSubject][currentBook] || [];
+      
+      pool.forEach(q => {
+        if (q.unit === selectedUnit) {
+          const key = getQuestionKey(q);
+          deletedQuestionKeys.add(key);
+          wrongQuestionKeys.delete(key);
+          delete userAnswers[key];
+          delete savedModeAnswers[key];
+          delete wrongModeAnswers[key];
+          bookmarkedKeys.delete(key);
+        }
+      });
+
+      activeDatabase[currentSubject][currentBook] = pool.filter(q => q.unit !== selectedUnit);
+
+      const storeKey = `${currentSubject}_${currentBook}`;
+      if (customUnitsStore[storeKey]) {
+        customUnitsStore[storeKey] = customUnitsStore[storeKey].filter(u => u !== selectedUnit);
+      }
+
+      saveState();
+      populateUnits();
+      document.getElementById('unit-select').value = 'ALL';
+      filterQuestions();
+      showPortalToast(`Deleted "${selectedUnit}".`);
+    }
+  });
+}
+
+function clearSelectedUnit() {
+  const selectedUnit = document.getElementById('unit-select').value;
+  if (selectedUnit === 'ALL') {
+    showPortalToast("Please select a specific Sub-Topic / Unit from the dropdown first, or use 'Wipe All in Source'.");
+    return;
+  }
+
+  openPortalModal({
+    title: 'Wipe Selected Unit Questions?',
+    desc: `Warning: This will wipe all questions inside "${selectedUnit}" while keeping the sub-topic in your dropdown and leaving all other sub-topics untouched. Continue?`,
+    okText: 'Wipe Selected Unit',
+    onConfirm: function() {
+      const storeKey = `${currentSubject}_${currentBook}`;
+      if (!customUnitsStore[storeKey]) customUnitsStore[storeKey] = [];
+      if (!customUnitsStore[storeKey].includes(selectedUnit)) {
+        customUnitsStore[storeKey].push(selectedUnit);
+      }
+
+      let pool = activeDatabase[currentSubject][currentBook] || [];
+      pool.forEach(q => {
+        if (q.unit === selectedUnit) {
+          const key = getQuestionKey(q);
+          deletedQuestionKeys.add(key);
+          wrongQuestionKeys.delete(key);
+          delete userAnswers[key];
+          delete savedModeAnswers[key];
+          delete wrongModeAnswers[key];
+          bookmarkedKeys.delete(key);
+        }
+      });
+
+      activeDatabase[currentSubject][currentBook] = pool.filter(q => q.unit !== selectedUnit);
+
+      saveState();
+      populateUnits();
+      document.getElementById('unit-select').value = selectedUnit;
+      filterQuestions();
+      toggleDrawer();
+      showPortalToast(`Wiped all questions in "${selectedUnit}".`);
+    }
+  });
+}
+
+function clearActiveSource() {
+  const sourceName = `${currentSubject} (${currentBook})`;
+  openPortalModal({
+    title: 'Wipe All Questions in Source?',
+    desc: `Warning: This will permanently wipe ALL questions across all sub-topics under ${sourceName}. Continue?`,
+    okText: 'Wipe All in Source',
+    onConfirm: function() {
+      let pool = activeDatabase[currentSubject][currentBook] || [];
+      
+      pool.forEach(q => {
+        const key = getQuestionKey(q);
+        deletedQuestionKeys.add(key);
+        wrongQuestionKeys.delete(key);
+        delete userAnswers[key];
+        delete savedModeAnswers[key];
+        delete wrongModeAnswers[key];
+        bookmarkedKeys.delete(key);
+      });
+
+      activeDatabase[currentSubject][currentBook] = [];
+
+      saveState();
+      populateUnits();
+      filterQuestions();
+      toggleDrawer();
+      showPortalToast(`Wiped all questions under ${sourceName}.`);
+    }
+  });
+}
+
+function importCustomQuestions() {
+  try {
+    let raw = document.getElementById('json-input').value.trim();
+    if (!raw) {
+      showPortalToast("Please paste question JSON data into the box first.");
+      return;
+    }
+
+    let sanitized = raw.replace(/"((?:[^"\\]|\\.)*)"/gs, function(match, inner) {
+      return '"' + inner
+        .replace(/\r\n/g, "\\n")
+        .replace(/\n/g, "\\n")
+        .replace(/\r/g, "\\n")
+        .replace(/\t/g, "\\t") + '"';
+    });
+
+    let parsed = JSON.parse(sanitized);
+    if (!Array.isArray(parsed) && parsed && Array.isArray(parsed.questions)) {
+      parsed = parsed.questions;
+    }
+
+    if (Array.isArray(parsed) && parsed.length > 0) {
+      if (!activeDatabase[currentSubject]) activeDatabase[currentSubject] = {};
+      if (!activeDatabase[currentSubject][currentBook]) activeDatabase[currentSubject][currentBook] = [];
+      
+      const currentSelectedUnit = document.getElementById('unit-select').value;
+      const fallbackUnit = (currentSelectedUnit && currentSelectedUnit !== 'ALL') ? currentSelectedUnit : "1. Political";
+      const letterMap = { A: 0, B: 1, C: 2, D: 3 };
+
+      const normalized = parsed.map(item => {
+        const qObj = { ...item };
+        if (!qObj.q && qObj.question) qObj.q = qObj.question;
+        if (qObj.exp === undefined && qObj.explanation !== undefined) qObj.exp = qObj.explanation;
+        if (qObj.ans === undefined) {
+          if (typeof qObj.answer_index === 'number') qObj.ans = qObj.answer_index;
+          else if (typeof qObj.answer === 'number') qObj.ans = qObj.answer;
+          else if (typeof qObj.answer === 'string' && letterMap[qObj.answer.trim().toUpperCase()] !== undefined) {
+            qObj.ans = letterMap[qObj.answer.trim().toUpperCase()];
+          } else {
+            qObj.ans = 0;
+          }
+        }
+        if (Array.isArray(qObj.options)) {
+          qObj.options = qObj.options.map(opt => String(opt).replace(/^[A-Da-d][\.\)]\s*/, '').trim());
+        }
+        if (!qObj.unit || !qObj.unit.trim() || (currentSelectedUnit && currentSelectedUnit !== 'ALL')) {
+          qObj.unit = (currentSelectedUnit && currentSelectedUnit !== 'ALL') ? currentSelectedUnit : fallbackUnit;
+        }
+        deletedQuestionKeys.delete(makeQuestionKey(currentSubject, currentBook, qObj));
+        return qObj;
+      });
+
+      activeDatabase[currentSubject][currentBook] = activeDatabase[currentSubject][currentBook].concat(normalized);
+      saveState();
+      populateUnits();
+      filterQuestions();
+      toggleDrawer();
+      document.getElementById('json-input').value = "";
+      showPortalToast(`Imported ${normalized.length} questions successfully!`);
+    } else {
+      showPortalToast("Please ensure the pasted data is a JSON array starting with [ and ending with ].");
+    }
+  } catch (err) {
+    showPortalToast("JSON Syntax Error: " + err.message);
+  }
+}
+
+(async function bootPortal() {
+  await initStorage();
+  showPrimarySubjectsScreen();
+})();
+</script>
+</body>
+</html>
